@@ -25,6 +25,12 @@ gruppen:
         antwort: >-
           Nein. Jeder Verein schaltet nur die Bausteine ein, die er braucht, und kann später weitere
           dazunehmen. Was ausgeschaltet ist, taucht nirgends auf.
+      - frage: Können wir HUBIplan nur als Kassenbuch nutzen?
+        start: false
+        antwort: >-
+          Ja. Eine Vorlage richtet HUBIplan als reines Kassenbuch ein, ohne Mitgliederverwaltung:
+          mit mehreren Konten, Belegen, Geschäftspartnern, Kassenprüfung und Jahresabschluss.
+          Mehr dazu unter [Finanzen](@finanzen#nur-kassenbuch).
       - frage: Kommen wir wieder heraus, und was passiert, wenn das Projekt endet?
         start: false
         antwort: >-

@@ -23,6 +23,12 @@ gruppen:
         antwort: >-
           No. Each club switches on only the building blocks it needs and can add more later.
           Whatever is switched off does not appear anywhere.
+      - frage: Can we use HUBIplan as a cash book only?
+        start: false
+        antwort: >-
+          Yes. A template sets HUBIplan up as a pure cash book without member administration:
+          with several accounts, receipts, business partners, audit and annual accounts.
+          More under [Finances](@finanzen#nur-kassenbuch).
       - frage: Can we get out again, and what if the project ends?
         start: false
         antwort: >-

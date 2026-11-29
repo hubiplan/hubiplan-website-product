@@ -10,6 +10,15 @@ start_mehr: All news
 monate:
   - monat: November 2026
     punkte:
+      - titel: Cash book only
+        text: HUBIplan can also be used without member administration, just for the cash book.
+        ziel: finanzen#nur-kassenbuch
+      - titel: Editing at the same time
+        text: When two people work on the same entry, no change is silently lost any more.
+        ziel: sicherheit#rechte
+      - titel: Search and sort tables
+        text: Long lists can be searched and sorted with a click on the column.
+        ziel: finanzen
       - titel: Transactions from the bank
         text: HUBIplan fetches account transactions from the bank itself and matches them.
         ziel: finanzen#bank
