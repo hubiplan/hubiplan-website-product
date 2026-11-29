@@ -95,6 +95,15 @@ finanzen:
         - Umsatzsteuer je Buchung, wo der Verein sie braucht
         - Anlagen mit Abschreibung, Rücklagen mit Höchstbetrag
       gut: Vorlagen für Kategorien eines Sport-, Musik- oder Schützenvereins sind dabei.
+    - id: nur-kassenbuch
+      titel: Nur als Kassenbuch
+      nutzen: HUBIplan lässt sich auch nur als Kassenbuch nutzen, ganz ohne Mitgliederverwaltung.
+      punkte:
+        - Eine Vorlage schaltet alles andere ab; Menü, Startseite und Hilfe zeigen nur die Kasse
+        - Konten für Kasse und Kassenprüfer, ohne dass jemand als Mitglied geführt wird
+        - Geschäftspartner als Empfänger und Zahler, auch für Rechnungen
+        - In der Android-App ab Version 1.13 buchen Sie mit Foto des Belegs; ohne Netz bleibt die Buchung als Entwurf
+      gut: Später schalten Sie Mitglieder, Termine und alles Weitere einfach dazu.
     - id: bank
       titel: Umsätze von der Bank
       nutzen: HUBIplan holt die Kontoumsätze selbst bei der Bank und ordnet sie zu.
@@ -467,6 +476,7 @@ sicherheit:
         - Rollen mit frei wählbaren Rechten, an Ämter gebunden
         - Mit „Ansicht als Rolle“ prüfen Sie vorab, was jemand sieht
         - Jede Änderung steht im Änderungsprotokoll und lässt sich zurückverfolgen
+        - Bearbeiten zwei Personen dasselbe zur gleichen Zeit, warnt HUBIplan, statt eine Änderung still zu überschreiben
     - id: anmeldung
       titel: Sichere Anmeldung
       nutzen: Eigener Zugang für jede Person, auf Wunsch ohne Passwort.

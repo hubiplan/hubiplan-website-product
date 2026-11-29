@@ -11,6 +11,15 @@ start_mehr: Alle Neuigkeiten
 monate:
   - monat: November 2026
     punkte:
+      - titel: Nur als Kassenbuch
+        text: HUBIplan lässt sich auch ohne Mitgliederverwaltung nutzen, nur für die Kasse.
+        ziel: finanzen#nur-kassenbuch
+      - titel: Gleichzeitiges Bearbeiten
+        text: Arbeiten zwei Personen am selben Eintrag, geht keine Änderung mehr still verloren.
+        ziel: sicherheit#rechte
+      - titel: Tabellen durchsuchen und sortieren
+        text: Lange Listen lassen sich durchsuchen und mit einem Klick auf die Spalte sortieren.
+        ziel: finanzen
       - titel: Umsätze von der Bank
         text: HUBIplan holt Kontoumsätze selbst bei der Bank und ordnet sie zu.
         ziel: finanzen#bank

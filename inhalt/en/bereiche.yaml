@@ -91,6 +91,15 @@ finanzen:
         - VAT per entry where the club needs it
         - Fixed assets with depreciation, reserves with their maximum
       gut: Category templates for sports, music and shooting clubs are included.
+    - id: nur-kassenbuch
+      titel: Cash book only
+      nutzen: HUBIplan also works as a cash book alone, without any member administration.
+      punkte:
+        - A template switches everything else off; menu, home page and help show only the cash book
+        - Accounts for treasurer and auditors, without anyone being kept as a member
+        - Business partners as payees and payers, also for invoices
+        - In the Android app from version 1.13 you enter bookings with a photo of the receipt; without a connection the booking is kept as a draft
+      gut: Later you simply switch on members, events and everything else.
     - id: bank
       titel: Transactions from the bank
       nutzen: HUBIplan fetches account transactions from the bank itself and matches them.
@@ -460,6 +469,7 @@ sicherheit:
         - Roles with freely chosen permissions, tied to offices
         - 'With "View as role" you see in advance what someone will see'
         - Every change is in the change log and can be traced
+        - If two people edit the same thing at the same time, HUBIplan warns instead of silently overwriting a change
     - id: anmeldung
       titel: Secure sign-in
       nutzen: A login for every person, without a password if you like.
