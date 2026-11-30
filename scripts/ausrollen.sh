@@ -109,7 +109,8 @@ T='$T'
 ZIEL='$ORDNER'
 NEU="\$T/neu"
 trap 'rm -rf "\$T"' EXIT
-test -d "\$ZIEL"
+# Als root nie einem Symlink folgen, den der Web-Benutzer angelegt haben könnte
+if [ -L "\$ZIEL" ] || [ ! -d "\$ZIEL" ]; then echo "Abbruch: \$ZIEL ist kein echter Ordner." >&2; exit 1; fi
 mkdir "\$NEU"
 tar -x --no-same-owner -f "\$T/seite.tar" -C "\$NEU"
 find "\$NEU" -type d -exec chmod 755 {} +
@@ -127,11 +128,19 @@ fi
 echo "Webordner aktualisiert."
 F='$FEHLERSEITE'
 if [ -n "\$F" ]; then
-    test -d "\$(dirname "\$F")"
-    cp "\$NEU/404.html" "\$F.neu"
-    chmod 644 "\$F.neu"
-    chown --reference="\$(dirname "\$F")" "\$F.neu"
-    mv "\$F.neu" "\$F"
+    D="\$(dirname "\$F")"
+    if [ -L "\$D" ] || [ ! -d "\$D" ] || [ -L "\$F" ]; then
+        echo "Abbruch: Ordner oder Fehlerseite \$F ist ein Symlink oder fehlt." >&2
+        exit 1
+    fi
+    # Der Ordner gehört dem Web-Benutzer: dort nur mit dessen Rechten schreiben, nie als root
+    # (vorhersagbare Namen wie .neu könnte er auf Systemdateien zeigen lassen)
+    SCHREIBEN='umask 022; cat > "\$1.neu" && mv -f "\$1.neu" "\$1"'
+    if [ "\$(id -u)" = 0 ]; then
+        sudo -u "#\$(stat -c %u "\$D")" -g "#\$(stat -c %g "\$D")" sh -c "\$SCHREIBEN" sh "\$F" < "\$NEU/404.html"
+    else
+        sh -c "\$SCHREIBEN" sh "\$F" < "\$NEU/404.html"
+    fi
     echo "Fehlerseite des Webspace ersetzt."
 fi
 SKRIPT
