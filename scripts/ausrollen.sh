@@ -62,8 +62,15 @@ fi
 ZEILE=$(awk -v n="$ZIEL_NAME" '$1 == n { $1 = ""; print }' "$ZIELE" 2> /dev/null || true)
 FEHLERSEITE=""
 FELDER=()
+# Ohne Platzhalter-Erweiterung zerlegen (Sicherheitsprüfung 29.11.2026, PROD-L01)
+set -f
 for f in $ZEILE; do
     case "$f" in fehlerseite=*) FEHLERSEITE="${f#fehlerseite=}" ;; *) FELDER+=("$f") ;; esac
+done
+set +f
+# Werte landen in Befehlen auf dem Server: nur unbedenkliche Zeichen
+for wert in "${FELDER[@]}" "$FEHLERSEITE"; do
+    case "$wert" in *[!A-Za-z0-9._/@:-]*) echo "Abbruch: „$wert“ in $ZIELE enthält unerlaubte Zeichen." >&2; exit 2 ;; esac
 done
 ZIEL="${FELDER[0]:-}"
 EIGNER_DATEIEN="${FELDER[1]:-}"
@@ -96,6 +103,7 @@ echo "Rolle $SHA nach $ZIEL_NAME aus …"
 # des Webordners ersetzen (der Ordner selbst bleibt, mit seinen Eignern und Einstellungen).
 T=$("$SSH" "$HOST" "mktemp -d" < /dev/null | tr -d '\r')
 case "$T" in /tmp/*) ;; *) echo "Abbruch: Zwischenordner auf dem Server nicht angelegt." >&2; exit 1 ;; esac
+case "$T" in *[!A-Za-z0-9._/-]*) echo "Abbruch: Zwischenordner „$T“ unerwartet benannt." >&2; exit 1 ;; esac
 tar -C "$WORK/site" -cf - . | "$SSH" "$HOST" "cat > $T/seite.tar"
 if [ -n "$SUDO" ]; then
     EIGNER="chown -R $EIGNER_DATEIEN \"\$NEU\"
