@@ -112,5 +112,5 @@ docker run --rm --name "$ID-pw" --network "$ID" "$CPUS" --ipc=host \
     -e HUBIPLAN_URL=http://web:5173 -e WEBSITE_URL=http://site:8000 -e KAPELLE_URL=http://kapelle:8000 -e DEMO_PASSWORD="$PASSWORD" \
     -e DEMO_DOMAIN="$DEMO_DOMAIN" -e OUT=/out -e FOTOS_JSON=/pw/fotos.json -w /pw \
     --user "$(id -u):$(id -g)" -e HOME=/tmp -e npm_config_cache=/tmp/.npm \
-    "$PW_IMAGE" sh -c "npm i --no-save --no-audit --no-fund --loglevel=error --prefix /pw playwright@$PLAYWRIGHT_VERSION > /dev/null && node fotos.mjs $*"
+    "$PW_IMAGE" sh -c "npm i --no-save --no-audit --no-fund --loglevel=error --prefix /pw playwright@$PLAYWRIGHT_VERSION > /dev/null && node fotos.mjs \"\$@\"" sh "$@"
 echo "Fertig: statisch/fotos/ (Bilder ansehen, dann einchecken)"
