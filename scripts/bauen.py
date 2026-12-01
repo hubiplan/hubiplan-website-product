@@ -249,7 +249,8 @@ def baue_fotos(ziel: Path) -> dict[tuple[str, str], dict]:
         aus.mkdir(parents=True, exist_ok=True)
         for png in sorted(ordner.glob("*.png")):
             name = png.stem
-            with Image.open(png) as roh:
+            # Nur PNG lesen, keine anderen Bildformate hinter der Endung .png
+            with Image.open(png, formats=["PNG"]) as roh:
                 bild = roh.convert("RGB")
             eintrag = angaben.get(name, {})
             handy = name.endswith("-android")
