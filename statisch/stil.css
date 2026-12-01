@@ -362,7 +362,7 @@ main .store a::after, main .rahmen a::after { content: none; }
   .szenen li { font-size: .93rem; line-height: 1.5; padding-left: .8rem; }
   .neu-liste { gap: .6rem; }
   .neu-liste { gap: .35rem; }
-  .neu-liste p { display: none; }
+  #neu .neu-liste p { display: none; }
   #loslegen .schritte p:not(:last-child) { display: none; }
   .funktion .nutzen { font-size: 1rem; }
   .az { columns: 1; }

@@ -80,6 +80,11 @@ case "$FEHLERSEITE" in "" | /*/*.html) ;; *) echo "Abbruch: fehlerseite=$FEHLERS
 HOST="${ZIEL%%:*}"
 ORDNER="${ZIEL#*:}"
 case "$ORDNER" in /*/*) ;; *) echo "Abbruch: Zielordner „$ORDNER“ ist kein absoluter Unterordner." >&2; exit 2 ;; esac
+# Kein „..“ und kein doppelter oder abschließender Schrägstrich im Pfad: Der Server vergleicht die Pfade
+# unten mit ihrer aufgelösten Form (Sicherheitsprüfung 01.12.2026, PW-H1)
+for pfad in "$ORDNER" "$FEHLERSEITE"; do
+    case "$pfad/" in */../* | */./* | *//*) echo "Abbruch: „$pfad“ in $ZIELE ist kein einfacher absoluter Pfad." >&2; exit 2 ;; esac
+done
 SUDO=""
 if [ -n "${EIGNER_DATEIEN:-}" ]; then
     [ -n "${EIGNER_ORDNER:-}" ] || { echo "Abbruch: Eigner der Ordner fehlt in $ZIELE." >&2; exit 2; }
@@ -89,6 +94,13 @@ fi
 # stdin von ssh.exe immer umlenken, sonst wartet es auf die Tastatur
 LIVE=$("$SSH" "$HOST" "${SUDO}cat '$ORDNER/.fassung' 2> /dev/null || true" < /dev/null | tr -d '\r')
 if [ -n "$LIVE" ]; then
+    # .fassung liegt im Webordner und ist damit fremde Eingabe: nur eine volle Commit-Kennung
+    # (Sicherheitsprüfung 01.12.2026, PW-L1)
+    case "$LIVE" in *[!0-9a-f]*) LIVE_OK=0 ;; *) LIVE_OK=1 ;; esac
+    if [ "$LIVE_OK" = 0 ] || [ "${#LIVE}" -ne 40 ]; then
+        echo "Abbruch: .fassung im Webordner enthält keine Commit-Kennung." >&2
+        exit 1
+    fi
     git cat-file -e "$LIVE^{commit}" 2> /dev/null || git fetch --all --quiet || true
     if ! git merge-base --is-ancestor "$LIVE" "$COMMIT" 2> /dev/null; then
         echo "Abbruch: $SHA enthält den live laufenden Stand ${LIVE:0:7} nicht (Rückschritt)." >&2
@@ -119,6 +131,13 @@ NEU="\$T/neu"
 trap 'rm -rf "\$T"' EXIT
 # Als root nie einem Symlink folgen, den der Web-Benutzer angelegt haben könnte
 if [ -L "\$ZIEL" ] || [ ! -d "\$ZIEL" ]; then echo "Abbruch: \$ZIEL ist kein echter Ordner." >&2; exit 1; fi
+# Auch kein Symlink in einem Elternordner: Der aufgelöste Pfad muss der angegebene sein
+# (Sicherheitsprüfung 01.12.2026, PW-H1)
+ECHT="\$(readlink -f "\$ZIEL")"
+if [ "\$ECHT" != "\$ZIEL" ]; then
+    echo "Abbruch: \$ZIEL führt über einen Symlink nach \$ECHT. Bitte den echten Pfad als Ziel eintragen." >&2
+    exit 1
+fi
 mkdir "\$NEU"
 tar -x --no-same-owner -f "\$T/seite.tar" -C "\$NEU"
 find "\$NEU" -type d -exec chmod 755 {} +
@@ -139,6 +158,10 @@ if [ -n "\$F" ]; then
     D="\$(dirname "\$F")"
     if [ -L "\$D" ] || [ ! -d "\$D" ] || [ -L "\$F" ]; then
         echo "Abbruch: Ordner oder Fehlerseite \$F ist ein Symlink oder fehlt." >&2
+        exit 1
+    fi
+    if [ "\$(readlink -f "\$D")" != "\$D" ]; then
+        echo "Abbruch: \$D führt über einen Symlink. Bitte den echten Pfad der Fehlerseite eintragen." >&2
         exit 1
     fi
     # Der Ordner gehört dem Web-Benutzer: dort nur mit dessen Rechten schreiben, nie als root
