@@ -75,10 +75,12 @@ a:focus-visible { border-radius: 4px; }
 .marke { display: flex; align-items: center; gap: .55rem; color: var(--text); font-size: 1.35rem; }
 .marke:hover { color: var(--text); }
 .navigation { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .98rem; }
-.navigation a { color: var(--text); font-weight: 600; }
+/* Je Link mindestens 24 px hoch (WCAG 2.5.8); aktueller Punkt nicht nur durch Farbe: Goldbalken
+   oben (kein Unterstrich). Der Sprachumschalter bleibt in Textfarbe, damit er nicht aktiv wirkt. */
+.navigation a { display: inline-block; padding-block: .3rem; color: var(--text); font-weight: 600; }
 .navigation a:hover { color: var(--link); }
-.navigation .sprache { color: var(--link); }
-.navigation a[aria-current] { color: var(--link); }
+.navigation .sprache { color: var(--text-leise); font-weight: 400; }
+.navigation a[aria-current] { color: var(--link); box-shadow: inset 0 3px 0 var(--gold); }
 @media (min-width: 861px) and (min-height: 501px) {
   html { scroll-padding-top: 5rem; }
   .kopf { position: sticky; top: 0; }
@@ -215,7 +217,7 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 /* Fußlinks: je Link mindestens 24 px hoch (PW-12 f), aktuelle Seite in Textfarbe */
 .fuss-links { list-style: none; margin: .35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .fuss-links a { display: inline-block; padding-block: .25rem; }
-.fuss-links a[aria-current] { color: var(--text); }
+.fuss-links a[aria-current] { color: var(--text); box-shadow: inset 0 3px 0 var(--gold); }
 
 /* Links zu anderen Seiten mit Pfeil, damit sie sich nicht nur durch die Farbe abheben (PW-12 e) */
 main a[href^="http"]:not(.knopf)::after, .fuss p a[href^="http"]::after { content: "\00a0↗"; font-weight: 400; }
