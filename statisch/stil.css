@@ -219,7 +219,8 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 
 /* Links zu anderen Seiten mit Pfeil, damit sie sich nicht nur durch die Farbe abheben (PW-12 e) */
 main a[href^="http"]:not(.knopf)::after, .fuss p a[href^="http"]::after { content: "\00a0↗"; font-weight: 400; }
-main .store a::after, main .rahmen a::after { content: none; }
+/* Bild-Links ohne Pfeil; gleich spezifisch wie die Regel darüber, sonst steht der Pfeil unter dem Store-Bild */
+main .store a[href^="http"]:not(.knopf)::after, main .rahmen a[href^="http"]:not(.knopf)::after, main .store a::after, main .rahmen a::after { content: none; }
 
 /* Kacheln der sieben Bereiche (Startseite, Übersicht, „Passt dazu“); die ganze Kachel ist anklickbar */
 .bereiche { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
@@ -386,5 +387,7 @@ main .store a::after, main .rahmen a::after { content: none; }
 .api-tabelle th, .api-tabelle td { text-align: left; vertical-align: top; border-top: 1px solid var(--linie); padding: .35rem .5rem; }
 .api-tabelle th { background: var(--flaeche); font-weight: 600; }
 .api-pflicht { color: #b3261e; font-weight: 700; }
+/* Dunkel: helles Rot, sonst nur 2,3 : 1 auf der Karte (UX-Evaluation 04.12.) */
+@media (prefers-color-scheme: dark) { .api-pflicht { color: #ff9b94; } }
 .api-antworten { padding-left: 1.2rem; margin: 0; }
 .api-text code, .api-aufruf code { overflow-wrap: anywhere; }
