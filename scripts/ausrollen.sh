@@ -13,9 +13,9 @@
 # fehlerseite=…: Viele Webspaces (z. B. HestiaCP mit nginx) zeigen bei unbekannten Adressen eine eigene
 # Standardseite aus einem Ordner neben dem Webordner. Mit dieser Angabe ersetzt das Skript sie durch
 # die 404.html der Produktwebseite (Menü, Rückweg, Deutsch und Englisch).
-# Mit Eignern meldet sich das Skript als Verwaltungsbenutzer an und schreibt per sudo
-# (wie DEPLOY_SUDO=1 der anderen Skripte): Dateien gehören dann <eigner-dateien>, Ordner
-# <eigner-ordner>. Ohne Eigner schreibt der angemeldete Benutzer selbst.
+# Mit Eignern meldet sich das Skript als Verwaltungsbenutzer an und schreibt per sudo als der
+# Benutzer aus <eigner-dateien> (nie als root): Dateien gehören dann ihm, Unterordner bekommen die
+# Gruppe aus <eigner-ordner>, wenn er in ihr ist. Ohne Eigner schreibt der angemeldete Benutzer selbst.
 # SSH-Programm über SSH=… (Standard ssh), z. B. das Windows-ssh.exe aus WSL heraus.
 # Braucht auf dem Server nur tar (rsync, falls vorhanden); lokal kein rsync.
 #
@@ -91,8 +91,20 @@ if [ -n "${EIGNER_DATEIEN:-}" ]; then
     SUDO="sudo "
 fi
 
+# Mit sudo schreibt das Skript nie als root in den Webordner: Der gehört dem Web-Benutzer, und der
+# könnte zwischen Prüfung und Schreiben einen Ordner gegen einen Symlink tauschen. Alles, was den
+# Webordner oder die Fehlerseite anfasst, läuft deshalb mit den Rechten von <eigner-dateien>
+# (Sicherheitsprüfung 04.12.2026, INFRA-H1). root liest nur das hochgeladene Paket.
+if [ -n "$SUDO" ]; then
+    ALS="sudo -u ${EIGNER_DATEIEN%%:*} -H --"
+    ORDNER_GRUPPE="${EIGNER_ORDNER#*:}"
+else
+    ALS=""
+    ORDNER_GRUPPE=""
+fi
+
 # stdin von ssh.exe immer umlenken, sonst wartet es auf die Tastatur
-LIVE=$("$SSH" "$HOST" "${SUDO}cat '$ORDNER/.fassung' 2> /dev/null || true" < /dev/null | tr -d '\r')
+LIVE=$("$SSH" "$HOST" "${ALS}cat '$ORDNER/.fassung' 2> /dev/null || true" < /dev/null | tr -d '\r')
 if [ -n "$LIVE" ]; then
     # .fassung liegt im Webordner und ist damit fremde Eingabe: nur eine volle Commit-Kennung
     # (Sicherheitsprüfung 01.12.2026, PW-L1)
@@ -117,61 +129,71 @@ T=$("$SSH" "$HOST" "mktemp -d" < /dev/null | tr -d '\r')
 case "$T" in /tmp/*) ;; *) echo "Abbruch: Zwischenordner auf dem Server nicht angelegt." >&2; exit 1 ;; esac
 case "$T" in *[!A-Za-z0-9._/-]*) echo "Abbruch: Zwischenordner „$T“ unerwartet benannt." >&2; exit 1 ;; esac
 tar -C "$WORK/site" -cf - . | "$SSH" "$HOST" "cat > $T/seite.tar"
-if [ -n "$SUDO" ]; then
-    EIGNER="chown -R $EIGNER_DATEIEN \"\$NEU\"
-find \"\$NEU\" -mindepth 1 -type d -exec chown $EIGNER_ORDNER {} +"
-else
-    EIGNER=":"
-fi
 "$SSH" "$HOST" "${SUDO}bash -s" << SKRIPT
 set -eu
 T='$T'
 ZIEL='$ORDNER'
-NEU="\$T/neu"
+GRUPPE='$ORDNER_GRUPPE'
 trap 'rm -rf "\$T"' EXIT
-# Als root nie einem Symlink folgen, den der Web-Benutzer angelegt haben könnte
+if [ -n '$ALS' ]; then
+    if [ "\$(id -u '${EIGNER_DATEIEN%%:*}')" = 0 ]; then
+        echo "Abbruch: Eigner der Dateien darf nicht root sein." >&2; exit 1
+    fi
+fi
+# Ab hier nur noch als Eigner des Webordners (ohne sudo: als angemeldeter Benutzer)
+# Das Paket ist die öffentliche Webseite: für den Eigner lesbar machen (sudo schließt weitere Kanäle)
+chmod 755 "\$T"
+chmod 644 "\$T/seite.tar"
+$ALS bash -s "\$ZIEL" "\$GRUPPE" "\$T/seite.tar" << 'ALS_EIGNER'
+set -eu
+ZIEL="\$1"
+GRUPPE="\$2"
+# Kein Symlink, auch nicht in einem Elternordner (Sicherheitsprüfung 01.12.2026, PW-H1)
 if [ -L "\$ZIEL" ] || [ ! -d "\$ZIEL" ]; then echo "Abbruch: \$ZIEL ist kein echter Ordner." >&2; exit 1; fi
-# Auch kein Symlink in einem Elternordner: Der aufgelöste Pfad muss der angegebene sein
-# (Sicherheitsprüfung 01.12.2026, PW-H1)
 ECHT="\$(readlink -f "\$ZIEL")"
 if [ "\$ECHT" != "\$ZIEL" ]; then
     echo "Abbruch: \$ZIEL führt über einen Symlink nach \$ECHT. Bitte den echten Pfad als Ziel eintragen." >&2
     exit 1
 fi
-mkdir "\$NEU"
-tar -x --no-same-owner -f "\$T/seite.tar" -C "\$NEU"
+NEU="\$(mktemp -d)"
+trap 'rm -rf "\$NEU"' EXIT
+tar -x --no-same-owner -f "\$3" -C "\$NEU"
 find "\$NEU" -type d -exec chmod 755 {} +
 find "\$NEU" -type f -exec chmod 644 {} +
-$EIGNER
-# Der Webordner selbst behält Eigner und Rechte (rsync -pgo und cp -a übertragen sie sonst)
-chown --reference="\$ZIEL" "\$NEU"
+# Gruppe der Unterordner nur, wenn der Eigner in ihr ist (sonst darf er sie nicht setzen; die
+# Ordner sind ohnehin für alle lesbar)
+if [ -n "\$GRUPPE" ] && id -Gn | tr ' ' '\n' | grep -qx "\$GRUPPE"; then
+    find "\$NEU" -mindepth 1 -type d -exec chgrp "\$GRUPPE" {} +
+fi
+# Der Webordner selbst behält Rechte und Gruppe. Gehört er einer Gruppe, in der der Eigner nicht ist
+# (HestiaCP: www-data), werden Gruppen gar nicht übertragen.
 chmod --reference="\$ZIEL" "\$NEU"
+if chgrp --reference="\$ZIEL" "\$NEU" 2> /dev/null; then MIT_GRUPPE=1; else MIT_GRUPPE=0; fi
 if command -v rsync > /dev/null; then
-    rsync -rlpgo --delete "\$NEU"/ "\$ZIEL"/
+    if [ "\$MIT_GRUPPE" = 1 ]; then rsync -rlpg --delete "\$NEU"/ "\$ZIEL"/
+    else rsync -rlp --delete "\$NEU"/ "\$ZIEL"/; fi
 else
     find "\$ZIEL" -mindepth 1 -delete
-    cp -a "\$NEU"/. "\$ZIEL"/
+    if [ "\$MIT_GRUPPE" = 1 ]; then cp -RP --preserve=mode,ownership,timestamps "\$NEU"/. "\$ZIEL"/
+    else cp -RP --preserve=mode,timestamps "\$NEU"/. "\$ZIEL"/; fi
 fi
 echo "Webordner aktualisiert."
+ALS_EIGNER
 F='$FEHLERSEITE'
 if [ -n "\$F" ]; then
-    D="\$(dirname "\$F")"
-    if [ -L "\$D" ] || [ ! -d "\$D" ] || [ -L "\$F" ]; then
-        echo "Abbruch: Ordner oder Fehlerseite \$F ist ein Symlink oder fehlt." >&2
-        exit 1
-    fi
-    if [ "\$(readlink -f "\$D")" != "\$D" ]; then
-        echo "Abbruch: \$D führt über einen Symlink. Bitte den echten Pfad der Fehlerseite eintragen." >&2
-        exit 1
-    fi
-    # Der Ordner gehört dem Web-Benutzer: dort nur mit dessen Rechten schreiben, nie als root
-    # (vorhersagbare Namen wie .neu könnte er auf Systemdateien zeigen lassen)
-    SCHREIBEN='umask 022; cat > "\$1.neu" && mv -f "\$1.neu" "\$1"'
-    if [ "\$(id -u)" = 0 ]; then
-        sudo -u "#\$(stat -c %u "\$D")" -g "#\$(stat -c %g "\$D")" sh -c "\$SCHREIBEN" sh "\$F" < "\$NEU/404.html"
-    else
-        sh -c "\$SCHREIBEN" sh "\$F" < "\$NEU/404.html"
-    fi
+    # Auch die Fehlerseite schreibt nur der Eigner; Ziel-UID nie aus dem Pfad ableiten
+    tar -xOf "\$T/seite.tar" ./404.html | $ALS sh -c '
+        set -eu
+        F="\$1"; D="\$(dirname "\$F")"
+        if [ -L "\$D" ] || [ ! -d "\$D" ] || [ -L "\$F" ]; then
+            echo "Abbruch: Ordner oder Fehlerseite \$F ist ein Symlink oder fehlt." >&2; exit 1
+        fi
+        if [ "\$(readlink -f "\$D")" != "\$D" ]; then
+            echo "Abbruch: \$D führt über einen Symlink. Bitte den echten Pfad der Fehlerseite eintragen." >&2; exit 1
+        fi
+        umask 022
+        N="\$(mktemp "\$D/.404.XXXXXX")"
+        cat > "\$N" && chmod 644 "\$N" && mv -f "\$N" "\$F"' sh "\$F"
     echo "Fehlerseite des Webspace ersetzt."
 fi
 SKRIPT
