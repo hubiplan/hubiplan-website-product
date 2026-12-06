@@ -103,8 +103,24 @@ else
     ORDNER_GRUPPE=""
 fi
 
-# stdin von ssh.exe immer umlenken, sonst wartet es auf die Tastatur
-LIVE=$("$SSH" "$HOST" "${ALS}cat '$ORDNER/.fassung' 2> /dev/null || true" < /dev/null | tr -d '\r')
+# Live-Stand lesen. Fehlt .fassung, kommt „KEINE“; scheitert das Lesen selbst (z. B. sudo), kommt
+# nichts davon, und das Ausrollen bricht ab, statt den Rückschrittschutz still zu übergehen
+# (Sicherheitsprüfung 06.12.2026, H-03: früher fehlte das Leerzeichen nach „sudo … --“).
+# Das kleine Skript kommt über stdin (Windows-ssh.exe reicht verschachtelte Anführungszeichen
+# unzuverlässig weiter).
+LIVE=$("$SSH" "$HOST" "${ALS:+$ALS }sh -s '$ORDNER'" << 'FASSUNG_LESEN' | tr -d '\r'
+cd "$1" || exit 3
+if [ -e .fassung ]; then printf 'F:%s\n' "$(cat .fassung)"; else echo KEINE; fi
+FASSUNG_LESEN
+)
+case "$LIVE" in
+    KEINE) LIVE="" ;;
+    F:*) LIVE="${LIVE#F:}" ;;
+    *)
+        echo "Abbruch: Stand im Webordner nicht lesbar (Rechte oder sudo prüfen)." >&2
+        exit 1
+        ;;
+esac
 if [ -n "$LIVE" ]; then
     # .fassung liegt im Webordner und ist damit fremde Eingabe: nur eine volle Commit-Kennung
     # (Sicherheitsprüfung 01.12.2026, PW-L1)
