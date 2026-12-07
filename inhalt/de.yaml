@@ -18,9 +18,10 @@ start:
   titel: HUBIplan – freie Vereinsverwaltung
   beschreibung: >-
     HUBIplan ist eine freie, webbasierte Vereinsverwaltung für Vereine jeder Art, von 10 bis 10.000
-    Mitgliedern: Mitglieder, Beiträge und SEPA, Kasse und E-Rechnungen, Termine, Anmeldungen mit
-    Teilnahmegebühr, Versammlungen, Helferdienste, Aufgaben, Pinnwand, Umfragen, Sammelbestellungen,
-    Training, Musik und Auftritte, Material und Räume, Rundschreiben, Vereinswebseite und App.
+    Mitgliedern: Mitglieder, Beiträge und SEPA, Kasse und E-Rechnungen, Online-Bezahlung, Zuschüsse,
+    Termine, Anmeldungen mit Teilnahmegebühr, Versammlungen, Helferdienste, Aufgaben, Pinnwand,
+    Umfragen, Sammelbestellungen, Fahrgemeinschaften, Training mit Punktekarten, Musik und
+    Auftritte, Material und Räume, Rundschreiben, Vereinswebseite und App.
   kopf:
     zeile: Freie Vereinsverwaltung
     ueberschrift: Ihr Verein an einem Ort, im Browser, am Handy und auf der eigenen Webseite.

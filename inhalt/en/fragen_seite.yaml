@@ -29,6 +29,13 @@ gruppen:
           Yes. A template sets HUBIplan up as a pure cash book without member administration:
           with several accounts, receipts, business partners, audit and annual accounts.
           More under [Finances](@finanzen#nur-kassenbuch).
+      - frage: Can members pay or donate online?
+        start: false
+        antwort: >-
+          Yes. The club chooses a provider itself, Mollie, Stripe or PayPal, and stores its access
+          details. Members then pay open invoices in the member area and in the app, and donations
+          come in via a button on the club website. The money goes straight to the club; HUBIplan
+          books payment and fee itself. More under [Finances](@finanzen#online).
       - frage: Can we get out again, and what if the project ends?
         start: false
         antwort: >-

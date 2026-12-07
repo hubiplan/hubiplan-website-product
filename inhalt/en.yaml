@@ -17,9 +17,10 @@ start:
   titel: HUBIplan – free and open-source club management
   beschreibung: >-
     HUBIplan is free, web-based club management for clubs and associations of any kind, from 10
-    to 10,000 members: members, fees and SEPA, cash book and e-invoices, events, paid event
-    registration, meetings, volunteer shifts, tasks, notice board, polls, group orders, training,
-    music and performances, equipment and rooms, newsletters, club website and app.
+    to 10,000 members: members, fees and SEPA, cash book and e-invoices, online payment, grants,
+    events, paid event registration, meetings, volunteer shifts, tasks, notice board, polls, group
+    orders, car sharing, training with punch cards, music and performances, equipment and rooms,
+    newsletters, club website and app.
   kopf:
     zeile: Free and open-source club management
     ueberschrift: Your club in one place, in the browser, on the phone and on its own website.

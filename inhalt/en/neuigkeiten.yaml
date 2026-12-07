@@ -8,6 +8,38 @@ alle: All changes
 start_ueberschrift: New in HUBIplan
 start_mehr: All news
 monate:
+  - monat: December 2026
+    punkte:
+      - titel: Pay and donate online
+        text: Pay invoices online and donate via the club website, with the provider of your choice.
+        ziel: finanzen#online
+      - titel: Direct debits straight to the bank
+        text: Direct debit runs and batch transfers go straight to the bank, without uploading a file.
+        ziel: finanzen#bank
+      - titel: Receipt recognition
+        text: From a photo or PDF, HUBIplan suggests amount, date and supplier.
+        ziel: finanzen#rechnungen
+      - titel: Grants and funding
+        text: Applications with deadlines, assigned entries and proof of use as Excel.
+        ziel: finanzen#zuschuesse
+      - titel: Balance sheet and ELSTER
+        text: Balance sheet with chart of accounts SKR 42 or 49 and the advance VAT return as a file for Mein ELSTER.
+        ziel: finanzen#kassenpruefung
+      - titel: Training groups and punch cards
+        text: Groups over a season, coaching hours and ten-visit cards stamped on check-in.
+        ziel: vereinsarten#training
+      - titel: Car sharing
+        text: Offer, take or ask for a lift to any event, also in the app.
+        ziel: vereinsleben#fahrgemeinschaften
+      - titel: Bar tab
+        text: Tally marks at the clubhouse, settled with one collective invoice.
+        ziel: vereinsleben#verzehrkonto
+      - titel: Book courts straight away
+        text: Members book free slots on a court, lane or in the hall without approval.
+        ziel: vereinsleben#material
+      - titel: Federation with post-quantum encryption
+        text: Linked installations additionally encrypt with ML-KEM, a post-quantum method.
+        ziel: sicherheit#daten
   - monat: November 2026
     punkte:
       - titel: Cash book only
