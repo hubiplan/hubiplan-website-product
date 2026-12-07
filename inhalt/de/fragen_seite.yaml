@@ -31,6 +31,14 @@ gruppen:
           Ja. Eine Vorlage richtet HUBIplan als reines Kassenbuch ein, ohne Mitgliederverwaltung:
           mit mehreren Konten, Belegen, Geschäftspartnern, Kassenprüfung und Jahresabschluss.
           Mehr dazu unter [Finanzen](@finanzen#nur-kassenbuch).
+      - frage: Können Mitglieder online bezahlen oder spenden?
+        start: false
+        antwort: >-
+          Ja. Der Verein wählt selbst einen Anbieter, Mollie, Stripe oder PayPal, und hinterlegt
+          dessen Zugang. Mitglieder bezahlen offene Rechnungen dann im Mitgliederbereich und in der
+          App, Spenden gehen über einen Knopf auf der Vereinswebseite. Das Geld geht direkt an den
+          Verein; HUBIplan bucht Zahlung und Gebühr selbst. Mehr dazu unter
+          [Finanzen](@finanzen#online).
       - frage: Kommen wir wieder heraus, und was passiert, wenn das Projekt endet?
         start: false
         antwort: >-

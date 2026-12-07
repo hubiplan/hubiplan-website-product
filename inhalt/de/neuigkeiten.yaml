@@ -9,6 +9,38 @@ alle: Alle Änderungen
 start_ueberschrift: Neu in HUBIplan
 start_mehr: Alle Neuigkeiten
 monate:
+  - monat: Dezember 2026
+    punkte:
+      - titel: Online bezahlen und spenden
+        text: Rechnungen online bezahlen und über die Vereinswebseite spenden, mit dem Anbieter Ihrer Wahl.
+        ziel: finanzen#online
+      - titel: Lastschriften direkt bei der Bank
+        text: Lastschriftläufe und Sammelüberweisungen gehen ohne Datei-Upload direkt an die Bank.
+        ziel: finanzen#bank
+      - titel: Belegerkennung
+        text: Aus Foto oder PDF schlägt HUBIplan Betrag, Datum und Lieferant vor.
+        ziel: finanzen#rechnungen
+      - titel: Zuschüsse und Fördermittel
+        text: Anträge mit Fristen, zugeordneten Buchungen und Verwendungsnachweis als Excel.
+        ziel: finanzen#zuschuesse
+      - titel: Bilanz und ELSTER
+        text: Bilanz mit Kontenrahmen SKR 42 oder 49 und die Umsatzsteuer-Voranmeldung als Datei für Mein ELSTER.
+        ziel: finanzen#kassenpruefung
+      - titel: Trainingsgruppen und Punktekarten
+        text: Gruppen über eine Saison, Übungsleiterstunden und Zehnerkarten, die sich beim Einchecken stempeln.
+        ziel: vereinsarten#training
+      - titel: Fahrgemeinschaften
+        text: Mitfahrten zu jedem Termin anbieten, mitfahren oder suchen, auch in der App.
+        ziel: vereinsleben#fahrgemeinschaften
+      - titel: Verzehrkonto
+        text: Striche im Vereinsheim, abgerechnet mit einer Sammelrechnung.
+        ziel: vereinsleben#verzehrkonto
+      - titel: Plätze sofort buchen
+        text: Mitglieder buchen freie Zeiten auf Platz, Bahn oder in der Halle ohne Freigabe.
+        ziel: vereinsleben#material
+      - titel: Verbund mit Post-Quanten-Verschlüsselung
+        text: Gekoppelte Installationen verschlüsseln zusätzlich mit ML-KEM, einem Post-Quanten-Verfahren.
+        ziel: sicherheit#daten
   - monat: November 2026
     punkte:
       - titel: Nur als Kassenbuch

@@ -70,11 +70,12 @@ mitglieder:
 
 finanzen:
   titel: Finances
-  kurz: Cash book, bank, e-invoicing, budget and tax, ready for the audit and the tax office.
-  stichworte: [Cash book, Bank transactions, Budget]
+  kurz: Cash book, bank, online payment, e-invoicing, grants and tax, ready for the audit and the tax office.
+  stichworte: [Cash book, Bank and online payment, Balance sheet and ELSTER]
   beschreibung: >-
-    Club finances with HUBIplan: GoBD-compliant cash book, transactions via FinTS, e-invoicing,
-    expenses, budget, tax and donations, cash audit and business partners.
+    Club finances with HUBIplan: GoBD-compliant cash book, transactions and direct debits via FinTS,
+    online payment and online donations, e-invoicing with receipt recognition, expenses, budget,
+    grants, tax with an ELSTER file, balance sheet, cash audit and business partners.
   einleitung: >-
     The treasurer keeps the cash book the way the tax office expects, and HUBIplan does the legwork:
     fetching transactions, matching them, attaching receipts, reporting.
@@ -102,12 +103,13 @@ finanzen:
       gut: Later you simply switch on members, events and everything else.
     - id: bank
       titel: Transactions from the bank
-      nutzen: HUBIplan fetches account transactions from the bank itself and matches them.
+      nutzen: HUBIplan fetches account transactions from the bank itself, matches them and submits orders.
       punkte:
         - Retrieval via FinTS with PIN and the bank's approval; the PIN is never stored
-        - Transactions already imported never come in twice
         - Fees and invoices are recognised, business partners by their IBAN
-        - Importing the file from online banking still works
+        - Submit direct debit runs and batch transfers straight to the bank, transfers with a check of the payee's name
+        - Four-eyes principle if you like, with a second person submitting
+        - Keep a PayPal account like a bank account, using PayPal's CSV export
       gut: The operator sets up the bank connection once, the club switches it on.
     - id: rechnungen
       titel: E-invoicing and expenses
@@ -117,6 +119,17 @@ finanzen:
         - Your own invoice mailbox, incoming e-invoices land straight in HUBIplan
         - Members report expenses and mileage with a photo, also in the app
         - Approval by the treasurer, a second person checks too, refunds as a batch transfer
+        - From a photo or PDF, HUBIplan suggests amount, date and supplier
+      gut: Receipt recognition runs on your own server, without outside services.
+    - id: online
+      titel: Pay and donate online
+      nutzen: Members pay invoices online, friends of the club donate via the website.
+      punkte:
+        - The club chooses its own provider, Mollie, Stripe or PayPal
+        - “Pay online now” on every open invoice in the member area and in the app
+        - A donate button on the club website, with a donation receipt on request
+        - HUBIplan books payment, fee and donation into the cash book itself
+      gut: The money goes from the provider straight to the club; HUBIplan never takes any money.
     - id: haushaltsplan
       titel: Budget
       nutzen: Plan and actuals per area, with a forecast to the end of the year.
@@ -128,6 +141,14 @@ finanzen:
       bild:
         name: szene-haushalt
         alt: Budget of a made-up demo club with plan, actuals and forecast
+    - id: zuschuesse
+      titel: Grants and funding
+      nutzen: Applications to the city, sports federation or a foundation with status, deadlines and proof of use.
+      punkte:
+        - From the planned application to completion, with amount applied for, granted and own share
+        - Application deadline and proof of use appear in good time under “To do”
+        - Entries are assigned to the grant, so you see what has not been spent yet
+        - Financial proof of use as Excel
     - id: steuern
       titel: Tax and donations
       nutzen: Issue donation receipts and keep an eye on the tax thresholds.
@@ -136,6 +157,7 @@ finanzen:
         - Earmarked donations stay visible until they are spent
         - Tax evaluation per area with a traffic light for the threshold, use of funds
         - Tax-free allowances for coaches and volunteers per person, artists' social security levy
+        - Advance VAT return as a file that Mein ELSTER imports
     - id: kassenpruefung
       titel: Cash audit and year-end
       nutzen: The auditors work in HUBIplan without being able to change the books.
@@ -143,6 +165,8 @@ finanzen:
         - Audit per financial year with samples and balances to tick off
         - Findings and result as a report
         - Treasurer's report and statement of assets for the general meeting
+        - Balance sheet and profit and loss account at year-end, derived from the cash book
+        - Chart of accounts SKR 42 or SKR 49 with suggestions per account, for DATEV and your tax adviser
         - A separate role for auditors, who can read but not book
     - id: partner
       titel: Business partners and sponsors
@@ -156,12 +180,12 @@ finanzen:
 
 vereinsleben:
   titel: Club life
-  kurz: Events, registrations, volunteer shifts, meetings, tasks, rooms and group orders.
+  kurz: Events, registrations, car sharing, meetings, rooms, group orders and bar tabs.
   stichworte: [Events and registrations, Meetings, Group orders]
   beschreibung: >-
     Club life with HUBIplan: calendar, events from your mail program, paid registration with entry
     check, volunteer shifts, meetings with online voting, tasks, deadline calendar, equipment and
-    rooms, group orders.
+    rooms with instant booking, car sharing, group orders and bar tabs.
   einleitung: >-
     Everything that happens in the club is in one calendar. Replies, registrations, shift plans, meetings
     and tasks hang off it, and every member sees what concerns them.
@@ -179,6 +203,14 @@ vereinsleben:
         - Attachments such as directions or a schedule, and a route to the venue
         - Annual programme as PDF and as a calendar subscription for phones or Outlook, with one for the board
         - Calendars of others, such as the federation, run alongside
+    - id: fahrgemeinschaften
+      titel: Car sharing
+      nutzen: Who is driving, who is coming along? Lifts for every event, without a group email.
+      punkte:
+        - Members offer free seats with meeting point and departure time
+        - Others ride along or say that they are looking for a lift
+        - In the member area and in the app, right on the event
+        - Only names are shown, no phone numbers or addresses
     - id: mailprogramm
       titel: Events from your mail program
       nutzen: Invite from Outlook, Thunderbird or your phone and the event appears in HUBIplan.
@@ -231,6 +263,7 @@ vereinsleben:
       punkte:
         - Tents, technology, instruments or flags with condition, photos and location
         - Booking calendar for rooms and equipment with request and approval
+        - Courts, lanes or halls can be booked straight away if you like, with limits per member
         - Booking for a member with rent and an invoice at the push of a button
         - Hand-out and return when lending, bookings on the website if you like
       bild:
@@ -247,6 +280,15 @@ vereinsleben:
       bild:
         name: szene-bestellungen
         alt: Group order of club clothing with sizes in a made-up demo club
+    - id: verzehrkonto
+      titel: Bar tab
+      nutzen: Drinks at the clubhouse on the tab, settled with one invoice.
+      punkte:
+        - Items with prices; whoever is behind the bar adds a tally mark per member
+        - Members see their tab in the member area and in the app
+        - One collective invoice for all open marks, by direct debit if you like
+        - A limit per tab; wrong marks can be taken back
+      gut: No cash sales and no receipts; guests still pay at the till.
   verwandt: [kommunikation, mitglieder, vereinsarten]
 
 kommunikation:
@@ -337,6 +379,7 @@ webseite_app:
         - Events, board, departments, gallery, chronicle, results and application form come from HUBIplan
         - Home page and text pages built from sections such as banners, tiles, countdown or directions
         - Search across everything the website shows
+        - A donate button for online donations once the club has set up online payment
       bild:
         name: szene-kapelle
         alt: Home page of the website of a made-up demo band with welcome text and upcoming events
@@ -360,8 +403,9 @@ webseite_app:
       titel: App for members
       nutzen: Events, membership card, notice board and more in your pocket, without ads.
       punkte:
-        - Events with replies, messages, notice board, polls and group orders
-        - Membership card, also in Google Wallet, invoices and own details
+        - Events with replies and car sharing, messages, notice board, polls and group orders
+        - Membership card, also in Google Wallet, pay invoices online and own details
+        - Punch cards, bar tab and booking courts straight away
         - Volunteer shifts, meetings with online voting, expenses with photo
         - Music stand for musicians and a home page with tiles as in the browser
       bild:
@@ -384,7 +428,8 @@ vereinsarten:
   stichworte: [Performances and sheet music, Training, Competitions]
   beschreibung: >-
     HUBIplan for bands, sports clubs and shooting clubs: performances, line-up and sheet music,
-    training with attendance, shooting record, competitions with rankings and certificates.
+    training groups with attendance, coaching hours and punch cards, shooting record, competitions
+    with rankings and certificates.
   einleitung: >-
     The basics fit every club. On top come building blocks for particular kinds of club; whoever
     does not need them switches them off and never sees them.
@@ -406,8 +451,10 @@ vereinsarten:
       titel: Training and attendance
       nutzen: Who was at training? Tick them off or let them check in by QR code.
       punkte:
-        - Attendance at practice evenings and training sessions per group
-        - Members check in themselves by QR code
+        - Training groups on a fixed weekday over a season; the sessions are created automatically
+        - Tick off attendance or let members check in themselves by QR code
+        - Coaching hours with amount and tax-free allowance per person
+        - Ten-visit and punch cards, stamped on check-in, sold by invoice or for cash
         - Report on who came how often, also as Excel
       bild:
         name: szene-training
@@ -461,6 +508,7 @@ sicherheit:
         - Confidential fields and files encrypted, with one key per club
         - Each club's data additionally kept apart
         - Daily encrypted backup
+        - Linked installations exchange data end-to-end encrypted, additionally with a post-quantum method
         - Full export at any time; no provider holds on to the data
     - id: rechte
       titel: Roles and permissions

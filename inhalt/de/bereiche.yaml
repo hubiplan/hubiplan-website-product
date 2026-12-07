@@ -74,11 +74,12 @@ mitglieder:
 
 finanzen:
   titel: Finanzen
-  kurz: Kassenbuch, Bank, E-Rechnung, Haushaltsplan und Steuern, sauber für Kassenprüfung und Finanzamt.
-  stichworte: [Kassenbuch, Umsätze von der Bank, Haushaltsplan]
+  kurz: Kassenbuch, Bank, Online-Bezahlung, E-Rechnung, Zuschüsse und Steuern, sauber für Kassenprüfung und Finanzamt.
+  stichworte: [Kassenbuch, Bank und Online-Bezahlung, Bilanz und ELSTER]
   beschreibung: >-
-    Vereinsfinanzen mit HUBIplan: Kassenbuch nach GoBD, Umsätze per FinTS, E-Rechnung, Auslagen,
-    Haushaltsplan, Steuern und Spenden, Kassenprüfung und Geschäftspartner.
+    Vereinsfinanzen mit HUBIplan: Kassenbuch nach GoBD, Umsätze und Lastschriften per FinTS,
+    Online-Bezahlung und Online-Spende, E-Rechnung mit Belegerkennung, Auslagen, Haushaltsplan,
+    Zuschüsse, Steuern mit ELSTER-Datei, Bilanz, Kassenprüfung und Geschäftspartner.
   einleitung: >-
     Die Kasse führt das Kassenbuch, wie es das Finanzamt erwartet, und HUBIplan nimmt ihr die
     Fleißarbeit ab: Umsätze holen, zuordnen, Belege anhängen, auswerten.
@@ -106,12 +107,13 @@ finanzen:
       gut: Später schalten Sie Mitglieder, Termine und alles Weitere einfach dazu.
     - id: bank
       titel: Umsätze von der Bank
-      nutzen: HUBIplan holt die Kontoumsätze selbst bei der Bank und ordnet sie zu.
+      nutzen: HUBIplan holt die Kontoumsätze selbst bei der Bank, ordnet sie zu und reicht Aufträge ein.
       punkte:
         - Abruf über FinTS mit PIN und Freigabe der Bank; die PIN wird nicht gespeichert
-        - Schon eingelesene Umsätze kommen nicht doppelt
         - Beiträge und Rechnungen werden erkannt, Geschäftspartner an der IBAN
-        - Der Weg über die Datei vom Onlinebanking bleibt
+        - Lastschriftläufe und Sammelüberweisungen direkt bei der Bank einreichen, Überweisungen mit Prüfung des Empfängernamens
+        - Auf Wunsch nach dem Vier-Augen-Prinzip, eine zweite Person reicht ein
+        - Ein PayPal-Konto führen Sie wie ein Bankkonto, über den CSV-Export von PayPal
       gut: Der Betreiber richtet die Bankanbindung einmal ein, der Verein schaltet sie ein.
     - id: rechnungen
       titel: E-Rechnung und Auslagen
@@ -121,6 +123,17 @@ finanzen:
         - Eigenes Rechnungspostfach, eingehende E-Rechnungen landen direkt in HUBIplan
         - Mitglieder melden Auslagen und Fahrtkosten mit Foto, auch in der App
         - Freigabe durch die Kasse, eine zweite Person sieht mit drauf, Erstattung als Sammelüberweisung
+        - Aus Foto oder PDF schlägt HUBIplan Betrag, Datum und Lieferant vor
+      gut: Die Belegerkennung läuft auf dem eigenen Server, ohne fremde Dienste.
+    - id: online
+      titel: Online bezahlen und spenden
+      nutzen: Mitglieder bezahlen Rechnungen online, Freunde des Vereins spenden über die Webseite.
+      punkte:
+        - Den Anbieter wählt der Verein selbst, zur Auswahl stehen Mollie, Stripe und PayPal
+        - „Jetzt online bezahlen“ an jeder offenen Rechnung im Mitgliederbereich und in der App
+        - Spendenknopf auf der Vereinswebseite, auf Wunsch mit Zuwendungsbestätigung
+        - Zahlung, Gebühr und Spende bucht HUBIplan selbst in die Kasse
+      gut: Das Geld geht vom Anbieter direkt an den Verein; HUBIplan nimmt nie Geld an.
     - id: haushaltsplan
       titel: Haushaltsplan
       nutzen: Plan und Ist je Bereich im Blick, mit Hochrechnung bis zum Jahresende.
@@ -132,6 +145,14 @@ finanzen:
       bild:
         name: szene-haushalt
         alt: Haushaltsplan eines erfundenen Demovereins mit Plan, Ist und Hochrechnung
+    - id: zuschuesse
+      titel: Zuschüsse und Fördermittel
+      nutzen: Anträge bei Stadt, Sportbund oder Stiftung mit Stand, Fristen und Verwendungsnachweis.
+      punkte:
+        - Vom geplanten Antrag bis zum Abschluss, mit beantragtem, bewilligtem Betrag und Eigenanteil
+        - Antragsfrist und Verwendungsnachweis erscheinen rechtzeitig unter „Zu erledigen“
+        - Buchungen werden dem Zuschuss zugeordnet, so sehen Sie, was noch nicht verwendet ist
+        - Zahlenmäßiger Verwendungsnachweis als Excel
     - id: steuern
       titel: Steuern und Spenden
       nutzen: Zuwendungsbestätigungen ausstellen und die Freigrenzen im Blick behalten.
@@ -140,6 +161,7 @@ finanzen:
         - Zweckgebundene Spenden bleiben bis zur Verwendung sichtbar
         - Steuerliche Auswertung je Bereich mit Ampel zur Freigrenze, Mittelverwendung
         - Übungsleiter- und Ehrenamtspauschale je Person, Künstlersozialabgabe
+        - Umsatzsteuer-Voranmeldung als Datei, die Mein ELSTER übernimmt
     - id: kassenpruefung
       titel: Kassenprüfung und Jahresabschluss
       nutzen: Die Kassenprüfer arbeiten in HUBIplan, ohne die Kasse ändern zu können.
@@ -147,6 +169,8 @@ finanzen:
         - Prüfauftrag je Geschäftsjahr mit Stichproben und Kontenständen zum Abhaken
         - Feststellungen und Ergebnis als Bericht
         - Kassenbericht und Vermögensübersicht für die Versammlung
+        - Bilanz und Gewinn- und Verlustrechnung zum Jahresende, aus der Kasse abgeleitet
+        - Kontenrahmen SKR 42 oder SKR 49 mit Vorschlägen je Konto, für DATEV und Steuerberatung
         - Eigene Rolle für Prüfer, die lesen, aber nicht buchen
     - id: partner
       titel: Geschäftspartner und Sponsoren
@@ -160,12 +184,13 @@ finanzen:
 
 vereinsleben:
   titel: Vereinsleben
-  kurz: Termine, Anmeldungen, Helferdienste, Versammlungen, Aufgaben, Räume und Sammelbestellungen.
+  kurz: Termine, Anmeldungen, Fahrgemeinschaften, Versammlungen, Räume, Sammelbestellungen und Verzehrkonto.
   stichworte: [Termine und Anmeldungen, Versammlungen, Sammelbestellungen]
   beschreibung: >-
     Vereinsleben mit HUBIplan: Kalender, Termine aus dem Mailprogramm, Anmeldungen mit
     Teilnahmegebühr und Einlass, Helferdienste, Versammlungen mit Online-Abstimmung, Aufgaben,
-    Fristenkalender, Material und Räume, Sammelbestellungen.
+    Fristenkalender, Material und Räume mit Sofortbuchung, Fahrgemeinschaften, Sammelbestellungen und
+    Verzehrkonto.
   einleitung: >-
     Alles, was im Verein passiert, steht in einem Kalender. Daran hängen Zusagen, Anmeldungen,
     Dienstpläne, Versammlungen und Aufgaben, und jedes Mitglied sieht, was es betrifft.
@@ -183,6 +208,14 @@ vereinsleben:
         - Anhänge wie Anfahrt oder Ablaufplan und eine Route zum Ort
         - Jahresprogramm als PDF und als Kalender-Abo fürs Handy oder Outlook, für den Vorstand ein eigenes
         - Kalender fremder Stellen, etwa des Dachverbands, laufen mit
+    - id: fahrgemeinschaften
+      titel: Fahrgemeinschaften
+      nutzen: Wer fährt, wer fährt mit? Mitfahrten zu jedem Termin, ohne Rundmail.
+      punkte:
+        - Mitglieder bieten freie Plätze mit Treffpunkt und Abfahrt an
+        - Andere fahren mit oder melden, dass sie eine Mitfahrt suchen
+        - Im Mitgliederbereich und in der App direkt am Termin
+        - Zu sehen sind nur Namen, keine Telefonnummern oder Adressen
     - id: mailprogramm
       titel: Termine aus dem Mailprogramm
       nutzen: Wer in Outlook, Thunderbird oder am Handy einlädt, legt den Termin gleich in HUBIplan an.
@@ -235,6 +268,7 @@ vereinsleben:
       punkte:
         - Zelte, Technik, Instrumente oder Fahnen mit Zustand, Fotos und Standort
         - Buchungskalender für Räume und Material mit Anfrage und Freigabe
+        - Plätze, Bahnen oder Hallen auf Wunsch sofort buchbar, mit Grenzen je Mitglied
         - Buchung für ein Mitglied mit Mietpreis und Rechnung auf Knopfdruck
         - Ausgabe und Rückgabe beim Verleih, Belegung auf Wunsch auf der Webseite
       bild:
@@ -251,6 +285,15 @@ vereinsleben:
       bild:
         name: szene-bestellungen
         alt: Sammelbestellung von Vereinskleidung mit Größen in einem erfundenen Demoverein
+    - id: verzehrkonto
+      titel: Verzehrkonto
+      nutzen: Getränke im Vereinsheim auf den Deckel, abgerechnet mit einer Rechnung.
+      punkte:
+        - Artikel mit Preis, der Thekendienst macht Striche je Mitglied
+        - Mitglieder sehen ihr Konto im Mitgliederbereich und in der App
+        - Sammelrechnung für alle offenen Striche, auf Wunsch per Lastschrift
+        - Obergrenze je Konto, falsche Striche lassen sich zurücknehmen
+      gut: Kein Barverkauf und keine Bons; Gäste zahlen weiter an der Kasse.
   verwandt: [kommunikation, mitglieder, vereinsarten]
 
 kommunikation:
@@ -342,6 +385,7 @@ webseite_app:
         - Termine, Vorstand, Abteilungen, Galerie, Chronik, Ergebnisse und Mitgliedsantrag kommen aus HUBIplan
         - Startseite und Textseiten als Baukasten aus Abschnitten wie Banner, Kacheln, Countdown oder Anfahrt
         - Suche über alles, was die Webseite zeigt
+        - Spendenknopf für Online-Spenden, wenn der Verein Online-Bezahlung eingerichtet hat
       bild:
         name: szene-kapelle
         alt: >-
@@ -367,8 +411,9 @@ webseite_app:
       titel: App für Mitglieder
       nutzen: Termine, Ausweis, Pinnwand und mehr in der Tasche, ohne Werbung.
       punkte:
-        - Termine mit Zusage, Mitteilungen, Pinnwand, Umfragen und Sammelbestellungen
-        - Ausweis, auch in Google Wallet, Rechnungen und eigene Daten
+        - Termine mit Zusage und Fahrgemeinschaften, Mitteilungen, Pinnwand, Umfragen und Sammelbestellungen
+        - Ausweis, auch in Google Wallet, Rechnungen online bezahlen und eigene Daten
+        - Punktekarten, Verzehrkonto und Plätze sofort buchen
         - Helferdienste, Versammlungen mit Online-Abstimmung, Auslagen mit Foto
         - Notenpult für Musiker und Startseite mit Kacheln wie im Browser
       bild:
@@ -391,7 +436,8 @@ vereinsarten:
   stichworte: [Auftritte und Noten, Training, Wettbewerbe]
   beschreibung: >-
     HUBIplan für Musikvereine, Sportvereine und Schützenvereine: Auftritte, Besetzung und Noten,
-    Training mit Anwesenheit, Schießnachweis, Wettbewerbe mit Ranglisten und Urkunden.
+    Trainingsgruppen mit Anwesenheit, Übungsleiterstunden und Punktekarten, Schießnachweis,
+    Wettbewerbe mit Ranglisten und Urkunden.
   einleitung: >-
     Die Grundlagen passen zu jedem Verein. Dazu kommen Bausteine für einzelne Vereinsarten; wer sie
     nicht braucht, schaltet sie ab und sieht sie nie.
@@ -413,8 +459,10 @@ vereinsarten:
       titel: Training und Anwesenheit
       nutzen: Wer war beim Training? Abhaken oder selbst einchecken per QR-Code.
       punkte:
-        - Anwesenheit bei Übungsabenden und Trainings je Gruppe
-        - Mitglieder checken per QR-Code selbst ein
+        - Trainingsgruppen mit festem Wochentag über eine Saison, Trainings entstehen von selbst
+        - Anwesenheit abhaken oder Mitglieder checken per QR-Code selbst ein
+        - Übungsleiterstunden mit Betrag und Freibetrag je Person
+        - Zehner- und Punktekarten, gestempelt beim Einchecken, verkauft per Rechnung oder bar
         - Auswertung, wer wie oft da war, auch als Excel
       bild:
         name: szene-training
@@ -468,6 +516,7 @@ sicherheit:
         - Vertrauliche Felder und Dateien verschlüsselt, mit einem Schlüssel je Verein
         - Die Daten jedes Vereins zusätzlich voneinander getrennt
         - Tägliche verschlüsselte Sicherung
+        - Gekoppelte Installationen tauschen Daten Ende-zu-Ende verschlüsselt, zusätzlich mit einem Post-Quanten-Verfahren
         - Jederzeit vollständiger Export, kein Anbieter hält die Daten fest
     - id: rechte
       titel: Rollen und Rechte
