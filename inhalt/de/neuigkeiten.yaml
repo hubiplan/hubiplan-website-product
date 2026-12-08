@@ -10,13 +10,22 @@ start_ueberschrift: Neu in HUBIplan
 start_mehr: Alle Neuigkeiten
 monate:
   - monat: Dezember 2026
+    hinweis: >-
+      Diese Neuerungen kommen mit der nächsten Fassung von HUBIplan. Wer HUBIplan aus dem
+      aktuellen Entwicklungsstand betreibt, hat sie schon.
     punkte:
       - titel: Mannschaften und Spielbetrieb
-        text: Kader, Spielplan vom Verband, Zu- und Absagen, Aufstellung und Ergebnisse, auch in der App und auf der Webseite.
+        text: Kader, Spielplan vom Verband, Zu- und Absagen, Aufstellung, Heimspiele mit Platzbuchung und Ergebnisse, auch in der App und auf der Webseite.
         ziel: vereinsarten#mannschaften
       - titel: Online bezahlen und spenden
         text: Rechnungen online bezahlen und über die Vereinswebseite spenden, mit dem Anbieter Ihrer Wahl.
         ziel: finanzen#online
+      - titel: Bestandsmeldung an den Landessportbund
+        text: Die Datei für die jährliche Bestandserhebung, je Jahrgang, Geschlecht und Fachverband.
+        ziel: mitglieder#statistik
+      - titel: Webseite individueller gestalten
+        text: Jeder Abschnitt mit eigenem Aussehen, Bilder als Hintergrund, eigener Hausstil und drei neue Designs.
+        ziel: webseite_app#gestaltung
       - titel: Lastschriften direkt bei der Bank
         text: Lastschriftläufe und Sammelüberweisungen gehen ohne Datei-Upload direkt an die Bank.
         ziel: finanzen#bank

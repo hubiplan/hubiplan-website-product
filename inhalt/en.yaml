@@ -19,7 +19,7 @@ start:
     HUBIplan is free, web-based club management for clubs and associations of any kind, from 10
     to 10,000 members: members, fees and SEPA, cash book and e-invoices, online payment, grants,
     events, paid event registration, meetings, volunteer shifts, tasks, notice board, polls, group
-    orders, car sharing, training with punch cards, music and performances, equipment and rooms,
+    orders, car sharing, training with punch cards, teams and matches, music and performances, equipment and rooms,
     newsletters, club website and app.
   kopf:
     zeile: Free and open-source club management
@@ -138,8 +138,8 @@ start:
         bild: Detail of the home page of a made-up demo club's website
       - titel: Android app
         text: >-
-          Events, notice board, membership card and voting for members; applications, bookings and
-          admission for the board. No ads. An iPhone app is in the works.
+          Events, notice board, membership card, voting and online payment for members; applications,
+          bookings, admission and a cash book with receipt photos for the board. No ads. An iPhone app is in the works.
         repo: android
         bild: Event list in the Android app
     play_alt: Get it on Google Play
@@ -208,6 +208,8 @@ technik:
         returns to the previous version automatically.
       - Caddy obtains the HTTPS certificate by itself, also behind an existing web server.
       - Daily encrypted backups with a restore test; new releases are signed.
+      - New releases can be installed from the web interface if you like; an updater on the
+        server checks the signature first.
       - Anyone running HUBIplan for others follows the AGPL and offers the source code of the
         running version.
     link: How to run it (in German)
@@ -242,7 +244,7 @@ technik:
         technik: Django, reads only the public interface
         repo: website
       - titel: Android app
-        text: App for members, board and treasurer; the free variant needs no Google services.
+        text: App for members, board and treasurer; the version on Google Play needs no Google services.
         technik: Kotlin and Jetpack Compose
         repo: android
       - titel: iPhone app
@@ -433,8 +435,8 @@ datenschutz:
     - **Calendar:** if you switch it on, the app adds events to a calendar of its own on your
       device. Whether this calendar is synced with a service (such as Google) is up to your
       device settings.
-    - **Camera:** only to scan QR codes (when connecting, when checking in to a meeting, at the
-      shooting range) and, if you wish, for a member photo, a receipt photo or, in range mode, for
+    - **Camera:** only to scan QR codes (for example when connecting, when checking in to a meeting
+      or to training, at the shooting range or at admission) and, if you wish, for a member photo, a receipt photo or, in range mode, for
       photos of the targets. Photos are sent to your club only after you confirm; the app removes
       location and other metadata first.
     - **Drafts:** what you enter while offline stays encrypted on the phone until it is sent.
@@ -447,7 +449,8 @@ datenschutz:
     your phone can decrypt them; the distributor only learns time and size. Without a distributor
     app, the app itself checks with your club about every 15 minutes.
 
-    The app contains no Google push (Firebase) and no other Google libraries. As publisher of the
+    The app contains no Google services, so neither Google push (Firebase) nor Google Play
+    services. As publisher of the
     app, Philipsen EDV-Dienstleistungen runs no server that your data or notifications pass
     through.
 
@@ -456,6 +459,11 @@ datenschutz:
     The app contains no ads, no advertising ID, no analytics or tracking services and no crash
     reports to third parties. It talks to no server other than your club's instance and, for
     push, the distributor you chose.
+
+    Only when you tap it does the app hand something over to another app on your phone: for
+    example the membership card to Google Wallet or another wallet app, a place to your maps app,
+    the payment page of your club's payment provider or a video room to your browser. The privacy
+    notices of those apps and providers apply there.
 
     ### 12. Deleting your account and data
 

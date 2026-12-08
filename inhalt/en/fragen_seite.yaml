@@ -83,7 +83,9 @@ gruppen:
           Yes. The pictures show a made-up shooting club and a made-up band because HUBIplan started
           in a shooting club. Departments are named the way the club wants, and areas such as
           competitions or honours can be switched off. Bands get performances, line-up and sheet
-          music, sports clubs get training with attendance and statistics for the sports federation.
+          music, sports clubs get training with attendance and punch cards,
+          teams and matches, court booking, key-date statistics and the membership return to the
+          regional sports federation.
       - frage: Is there an app for Android and iPhone?
         start: false
         antwort: >-
