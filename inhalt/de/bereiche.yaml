@@ -482,9 +482,6 @@ vereinsarten:
         - Heimspiele buchen Halle oder Platz von selbst, Verlegungen ziehen die Buchung mit
         - Ergebnisse je Sportart mit Toren, Sätzen oder Endstand und Saisonstatistik
         - Mannschaft und Spiele am Wochenende auf der Vereinswebseite, ohne Namen
-      bild:
-        name: szene-mannschaften
-        alt: Spiele einer Mannschaft mit Zu- und Absagen in einem erfundenen Demoverein
     - id: schiessnachweis
       titel: Schießnachweis
       nutzen: Das Schießbuch je Mitglied und die Bestätigung für den Verband.

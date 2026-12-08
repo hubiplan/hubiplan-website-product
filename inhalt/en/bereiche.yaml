@@ -474,9 +474,6 @@ vereinsarten:
         - Home matches book the hall or pitch by themselves, rescheduling moves the booking along
         - Results by sport with goals, sets or final score, and season statistics
         - Team and weekend matches on the club website, without names
-      bild:
-        name: szene-mannschaften
-        alt: Matches of a team with replies in a made-up demo club
     - id: schiessnachweis
       titel: Shooting record
       nutzen: The shooting log per member and the confirmation for the association.
