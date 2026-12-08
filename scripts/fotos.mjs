@@ -27,9 +27,10 @@ async function ruhig(page) {
     .locator('[role="status"]', { hasText: /Lädt|Loading/ })
     .waitFor({ state: 'detached' })
     .catch(() => {})
-  // Hinweise mit Datum veralten im Bild; Animationen anhalten
+  // Hinweise mit Datum veralten im Bild, der Hinweis zur Zwei-Faktor-Anmeldung der Demozugänge
+  // verdeckt die Kasse; Animationen anhalten
   await page.addStyleTag({
-    content: 'main.content > .alert[role="status"] { display: none !important; } *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }',
+    content: 'main.content > .alert[role="status"], [data-testid="buchen-ruht"] { display: none !important; } *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }',
   })
   await page.waitForTimeout(400)
 }

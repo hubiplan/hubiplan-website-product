@@ -162,6 +162,8 @@ chmod 755 "\$T"
 chmod 644 "\$T/seite.tar"
 $ALS bash -s "\$ZIEL" "\$GRUPPE" "\$T/seite.tar" << 'ALS_EIGNER'
 set -eu
+# Als Eigner ist das Arbeitsverzeichnis des Verwaltungsbenutzers oft nicht lesbar; find bricht dann ab
+cd /
 ZIEL="\$1"
 GRUPPE="\$2"
 # Kein Symlink, auch nicht in einem Elternordner (Sicherheitsprüfung 01.12.2026, PW-H1)
