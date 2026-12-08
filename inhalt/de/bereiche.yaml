@@ -436,7 +436,8 @@ vereinsarten:
   stichworte: [Auftritte und Noten, Training, Wettbewerbe]
   beschreibung: >-
     HUBIplan für Musikvereine, Sportvereine und Schützenvereine: Auftritte, Besetzung und Noten,
-    Trainingsgruppen mit Anwesenheit, Übungsleiterstunden und Punktekarten, Schießnachweis,
+    Trainingsgruppen mit Anwesenheit, Übungsleiterstunden und Punktekarten, Mannschaften mit
+    Spielbetrieb, Schießnachweis,
     Wettbewerbe mit Ranglisten und Urkunden.
   einleitung: >-
     Die Grundlagen passen zu jedem Verein. Dazu kommen Bausteine für einzelne Vereinsarten; wer sie
@@ -467,6 +468,15 @@ vereinsarten:
       bild:
         name: szene-training
         alt: Anwesenheit bei Trainings in einem erfundenen Demoverein
+    - id: mannschaften
+      titel: Mannschaften und Spielbetrieb
+      nutzen: Kader, Spiele und Ergebnisse je Saison, mit Zu- und Absagen auch von Eltern.
+      punkte:
+        - Kader mit Trainern und Betreuern, Jahrgänge und Wechsel in die nächste Saison
+        - Spielplan vom Verband über den Kalenderlink, Verlegungen kommen von selbst
+        - Zu- und Absagen mit Ampel, Nominierung und Aufstellung, auch in der App
+        - Ergebnisse je Sportart mit Toren, Sätzen oder Endstand und Saisonstatistik
+        - Mannschaft und Spiele am Wochenende auf der Vereinswebseite, ohne Namen
     - id: schiessnachweis
       titel: Schießnachweis
       nutzen: Das Schießbuch je Mitglied und die Bestätigung für den Verband.

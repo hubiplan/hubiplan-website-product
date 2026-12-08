@@ -428,7 +428,8 @@ vereinsarten:
   stichworte: [Performances and sheet music, Training, Competitions]
   beschreibung: >-
     HUBIplan for bands, sports clubs and shooting clubs: performances, line-up and sheet music,
-    training groups with attendance, coaching hours and punch cards, shooting record, competitions
+    training groups with attendance, coaching hours and punch cards, teams and matches, shooting
+    record, competitions
     with rankings and certificates.
   einleitung: >-
     The basics fit every club. On top come building blocks for particular kinds of club; whoever
@@ -459,6 +460,15 @@ vereinsarten:
       bild:
         name: szene-training
         alt: Attendance at training sessions in a made-up demo club
+    - id: mannschaften
+      titel: Teams and matches
+      nutzen: Squads, matches and results per season, with replies from players and parents.
+      punkte:
+        - Squads with coaches and team managers, birth years and moving on to the next season
+        - Fixture list from the association via its calendar link, rescheduling comes in by itself
+        - Replies with a traffic light, selection and line-up, also in the app
+        - Results by sport with goals, sets or final score, and season statistics
+        - Team and weekend matches on the club website, without names
     - id: schiessnachweis
       titel: Shooting record
       nutzen: The shooting log per member and the confirmation for the association.

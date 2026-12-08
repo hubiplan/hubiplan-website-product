@@ -10,6 +10,9 @@ start_mehr: All news
 monate:
   - monat: December 2026
     punkte:
+      - titel: Teams and matches
+        text: Squads, fixture list from the association, replies, line-up and results, also in the app and on the website.
+        ziel: vereinsarten#mannschaften
       - titel: Pay and donate online
         text: Pay invoices online and donate via the club website, with the provider of your choice.
         ziel: finanzen#online
