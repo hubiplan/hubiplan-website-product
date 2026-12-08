@@ -11,6 +11,9 @@ start_mehr: Alle Neuigkeiten
 monate:
   - monat: Dezember 2026
     punkte:
+      - titel: Mannschaften und Spielbetrieb
+        text: Kader, Spielplan vom Verband, Zu- und Absagen, Aufstellung und Ergebnisse, auch in der App und auf der Webseite.
+        ziel: vereinsarten#mannschaften
       - titel: Online bezahlen und spenden
         text: Rechnungen online bezahlen und über die Vereinswebseite spenden, mit dem Anbieter Ihrer Wahl.
         ziel: finanzen#online
