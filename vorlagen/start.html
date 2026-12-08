@@ -114,6 +114,7 @@
 <section id="neu" class="abschnitt abschnitt-flaeche">
   <div class="breite">
     <h2>{{ n.start_ueberschrift }}</h2>
+    {% if n.monate[0].get('hinweis') %}<p class="klein">{{ n.monate[0].hinweis }}</p>{% endif %}
     <ul class="neu-liste">
       {% for p in n.monate[0].punkte[:3] %}
       <li>

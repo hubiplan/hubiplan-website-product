@@ -88,7 +88,8 @@ gruppen:
           HUBIplan in einem Schützenverein entstanden ist. Abteilungen heißen so, wie der Verein es
           will, und Bereiche wie Wettbewerbe oder Ehrungen lassen sich abschalten. Für
           Musikvereine gibt es Auftritte, Besetzung und Noten, für Sportvereine Training mit
-          Anwesenheit und die Stichtagsstatistik für den Sportbund.
+          Anwesenheit und Punktekarten, Mannschaften mit Spielbetrieb, Platzbuchung, die
+          Stichtagsstatistik und die Bestandsmeldung an den Landessportbund.
       - frage: Gibt es eine App für Android und iPhone?
         start: false
         antwort: >-

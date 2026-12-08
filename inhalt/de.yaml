@@ -20,8 +20,8 @@ start:
     HUBIplan ist eine freie, webbasierte Vereinsverwaltung für Vereine jeder Art, von 10 bis 10.000
     Mitgliedern: Mitglieder, Beiträge und SEPA, Kasse und E-Rechnungen, Online-Bezahlung, Zuschüsse,
     Termine, Anmeldungen mit Teilnahmegebühr, Versammlungen, Helferdienste, Aufgaben, Pinnwand,
-    Umfragen, Sammelbestellungen, Fahrgemeinschaften, Training mit Punktekarten, Musik und
-    Auftritte, Material und Räume, Rundschreiben, Vereinswebseite und App.
+    Umfragen, Sammelbestellungen, Fahrgemeinschaften, Training mit Punktekarten, Mannschaften
+    und Spielbetrieb, Musik und Auftritte, Material und Räume, Rundschreiben, Vereinswebseite und App.
   kopf:
     zeile: Freie Vereinsverwaltung
     ueberschrift: Ihr Verein an einem Ort, im Browser, am Handy und auf der eigenen Webseite.
@@ -145,8 +145,8 @@ start:
         bild: Ausschnitt der Startseite der Webseite eines erfundenen Demovereins
       - titel: Android-App
         text: >-
-          Termine, Pinnwand, Ausweis und Abstimmungen für Mitglieder, Anträge, Belegung und Einlass
-          für den Vorstand. Ohne Werbung. Eine App fürs iPhone ist im Aufbau.
+          Termine, Pinnwand, Ausweis, Abstimmungen und Online-Bezahlen für Mitglieder; Anträge,
+          Belegung, Einlass und Kassenbuch mit Belegfoto für den Vorstand. Ohne Werbung. Eine App fürs iPhone ist im Aufbau.
         repo: android
         bild: Terminliste in der Android-App
     play_alt: Jetzt bei Google Play
@@ -216,6 +216,8 @@ technik:
         geht es automatisch zur vorigen Fassung zurück.
       - Caddy holt das HTTPS-Zertifikat selbst, auch hinter einem vorhandenen Webserver.
       - Tägliche, verschlüsselte Sicherung mit Rücksicherungstest; neue Fassungen sind signiert.
+      - Neue Fassungen lassen sich auf Wunsch aus der Oberfläche einspielen; ein Aktualisierer auf
+        dem Server prüft vorher die Signatur.
       - Wer HUBIplan für andere betreibt, beachtet die AGPL und bietet den Quellcode der
         laufenden Fassung an.
     link: Anleitung zum Betreiben
@@ -250,7 +252,7 @@ technik:
         technik: Django, liest nur die öffentliche Schnittstelle
         repo: website
       - titel: Android-App
-        text: App für Mitglieder, Vorstand und Kasse; die freie Variante kommt ohne Google-Dienste aus.
+        text: App für Mitglieder, Vorstand und Kasse; die Fassung bei Google Play kommt ohne Google-Dienste aus.
         technik: Kotlin und Jetpack Compose
         repo: android
       - titel: iPhone-App
@@ -441,8 +443,8 @@ datenschutz:
     - **Kalender:** Wenn Sie es einschalten, trägt die App Termine in einen eigenen Kalender auf
       Ihrem Gerät ein. Ob dieser Kalender mit einem Dienst (etwa Google) abgeglichen wird,
       bestimmen Sie in den Einstellungen Ihres Geräts.
-    - **Kamera:** nur zum Scannen von QR-Codes (beim Verbinden, beim Anmelden zu einer Versammlung,
-      am Schießstand) und, wenn Sie es möchten, für ein Mitgliederfoto, ein Belegfoto oder im
+    - **Kamera:** nur zum Scannen von QR-Codes (etwa beim Verbinden, beim Anmelden zu einer
+      Versammlung, beim Einchecken zum Training, am Schießstand oder beim Einlass) und, wenn Sie es möchten, für ein Mitgliederfoto, ein Belegfoto oder im
       Standmodus für Fotos der Schießscheiben. Fotos werden erst nach Ihrer Bestätigung an Ihren Verein
       gesendet; Ortsangaben und andere Metadaten entfernt die App vorher.
     - **Entwürfe:** Was Sie ohne Netz eingeben, bleibt verschlüsselt auf dem Telefon, bis es
@@ -457,7 +459,8 @@ datenschutz:
     Verteiler erfährt nur Zeitpunkt und Größe. Ohne Verteiler-App fragt die App selbst etwa alle
     15 Minuten bei Ihrem Verein nach.
 
-    Die App enthält keinen Google-Push (Firebase) und keine anderen Google-Bibliotheken. Als
+    Die App enthält keine Google-Dienste, also weder Google-Push (Firebase) noch die
+    Google-Play-Dienste. Als
     Herausgeber der App betreibt Philipsen EDV-Dienstleistungen keinen Server, über den Ihre
     Daten oder Mitteilungen laufen.
 
@@ -466,6 +469,11 @@ datenschutz:
     Die App enthält keine Werbung, keine Werbe-ID, keine Analyse- oder Tracking-Dienste und keine
     Absturzberichte an Dritte. Sie spricht mit keinem anderen Server als der Instanz Ihres Vereins
     und, bei Push, dem von Ihnen gewählten Verteiler.
+
+    Nur wenn Sie es antippen, übergibt die App etwas an eine andere App auf Ihrem Telefon:
+    etwa den Ausweis an Google Wallet oder eine andere Wallet-App, einen Ort an Ihre Karten-App,
+    die Bezahlseite des Zahlungsanbieters Ihres Vereins oder einen Videoraum an Ihren Browser.
+    Dort gelten die Datenschutzhinweise dieser Apps und Anbieter.
 
     ### 12. Konto und Daten löschen
 

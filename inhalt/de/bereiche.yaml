@@ -69,6 +69,7 @@ mitglieder:
         - Stichtagsstatistik nach Altersgruppe, Geschlecht, Wohnort und Abteilung
         - Altersgruppen des Sportbunds oder der Jugendförderung, nach Jahrgang
         - Als PDF, Excel und CSV für die Meldung
+        - Bestandsmeldung an den Landessportbund als Datei für die DOSB-Schnittstelle, je Jahrgang, Geschlecht und Fachverband
         - Entwicklung der Mitgliederzahl über die Jahre
   verwandt: [finanzen, sicherheit, kommunikation]
 
@@ -114,6 +115,7 @@ finanzen:
         - Lastschriftläufe und Sammelüberweisungen direkt bei der Bank einreichen, Überweisungen mit Prüfung des Empfängernamens
         - Auf Wunsch nach dem Vier-Augen-Prinzip, eine zweite Person reicht ein
         - Ein PayPal-Konto führen Sie wie ein Bankkonto, über den CSV-Export von PayPal
+        - Auf Wunsch eine Erinnerung unter „Zu erledigen“, wenn länger nichts abgerufen wurde oder die Bank bald eine neue Freigabe will
       gut: Der Betreiber richtet die Bankanbindung einmal ein, der Verein schaltet sie ein.
     - id: rechnungen
       titel: E-Rechnung und Auslagen
@@ -382,7 +384,7 @@ webseite_app:
       titel: Vereinswebseite
       nutzen: Eine eigene Webseite unter der Domain des Vereins, ohne zweites Redaktionssystem.
       punkte:
-        - Termine, Vorstand, Abteilungen, Galerie, Chronik, Ergebnisse und Mitgliedsantrag kommen aus HUBIplan
+        - Termine, Vorstand, Abteilungen, Galerie, Chronik, Ergebnisse, Mannschaften und Mitgliedsantrag kommen aus HUBIplan
         - Startseite und Textseiten als Baukasten aus Abschnitten wie Banner, Kacheln, Countdown oder Anfahrt
         - Suche über alles, was die Webseite zeigt
         - Spendenknopf für Online-Spenden, wenn der Verein Online-Bezahlung eingerichtet hat
@@ -395,7 +397,9 @@ webseite_app:
       titel: Gestaltung ohne Technik
       nutzen: Farben, Schriften und Aufbau mit Reglern einstellen, erst als Entwurf mit Vorschau.
       punkte:
-        - Designs zur Auswahl, Feinabstimmung in festen Stufen statt CSS
+        - Designs zur Auswahl oder ein eigener Hausstil, Feinabstimmung in festen Stufen statt CSS
+        - Jeder Abschnitt bekommt sein Aussehen aus einer Galerie, auf Wunsch mit einem Bild dahinter
+        - Ein Klick in die Vorschau öffnet den Abschnitt zum Bearbeiten
         - Vorschau als Handy, Tablet und Bildschirm, öffentlich erst nach Veröffentlichen
         - Fassungen von Gestaltung und Texten zum Zurückholen
         - Dunkle Darstellung, erhöhter Kontrast und große Schrift für gute Lesbarkeit
@@ -413,7 +417,7 @@ webseite_app:
       punkte:
         - Termine mit Zusage und Fahrgemeinschaften, Mitteilungen, Pinnwand, Umfragen und Sammelbestellungen
         - Ausweis, auch in Google Wallet, Rechnungen online bezahlen und eigene Daten
-        - Punktekarten, Verzehrkonto und Plätze sofort buchen
+        - Mannschaften mit Zu- und Absage, Punktekarten, Verzehrkonto und Plätze sofort buchen
         - Helferdienste, Versammlungen mit Online-Abstimmung, Auslagen mit Foto
         - Notenpult für Musiker und Startseite mit Kacheln wie im Browser
       bild:
@@ -475,6 +479,7 @@ vereinsarten:
         - Kader mit Trainern und Betreuern, Jahrgänge und Wechsel in die nächste Saison
         - Spielplan vom Verband über den Kalenderlink, Verlegungen kommen von selbst
         - Zu- und Absagen mit Ampel, Nominierung und Aufstellung, auch in der App
+        - Heimspiele buchen Halle oder Platz von selbst, Verlegungen ziehen die Buchung mit
         - Ergebnisse je Sportart mit Toren, Sätzen oder Endstand und Saisonstatistik
         - Mannschaft und Spiele am Wochenende auf der Vereinswebseite, ohne Namen
     - id: schiessnachweis

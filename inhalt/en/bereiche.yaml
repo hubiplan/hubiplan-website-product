@@ -65,6 +65,7 @@ mitglieder:
         - Statistics on a key date by age group, gender, place of residence and department
         - Age groups of the sports federation or youth funding, or by year of birth
         - As PDF, Excel and CSV for submission
+        - Membership return to the regional sports federation as a file for the DOSB interface, by birth year, gender and sport federation
         - Membership development over the years
   verwandt: [finanzen, sicherheit, kommunikation]
 
@@ -110,6 +111,7 @@ finanzen:
         - Submit direct debit runs and batch transfers straight to the bank, transfers with a check of the payee's name
         - Four-eyes principle if you like, with a second person submitting
         - Keep a PayPal account like a bank account, using PayPal's CSV export
+        - If you like, a reminder under “To do” when nothing has been fetched for a while or the bank will soon want a new approval
       gut: The operator sets up the bank connection once, the club switches it on.
     - id: rechnungen
       titel: E-invoicing and expenses
@@ -376,7 +378,7 @@ webseite_app:
       titel: Club website
       nutzen: A website on the club's own domain, without a second content system.
       punkte:
-        - Events, board, departments, gallery, chronicle, results and application form come from HUBIplan
+        - Events, board, departments, gallery, chronicle, results, teams and application form come from HUBIplan
         - Home page and text pages built from sections such as banners, tiles, countdown or directions
         - Search across everything the website shows
         - A donate button for online donations once the club has set up online payment
@@ -387,7 +389,9 @@ webseite_app:
       titel: Design without technical knowledge
       nutzen: Set colours, fonts and layout with sliders, as a draft with preview first.
       punkte:
-        - Designs to choose from, fine-tuning in fixed steps instead of CSS
+        - Designs to choose from or a house style of your own, fine-tuning in fixed steps instead of CSS
+        - Each section takes its look from a gallery, with a picture behind it if you like
+        - A click in the preview opens the section for editing
         - Preview as phone, tablet and desktop, public only after publishing
         - Versions of design and texts to restore
         - Dark mode, higher contrast and large text for good readability
@@ -405,7 +409,7 @@ webseite_app:
       punkte:
         - Events with replies and car sharing, messages, notice board, polls and group orders
         - Membership card, also in Google Wallet, pay invoices online and own details
-        - Punch cards, bar tab and booking courts straight away
+        - Teams with replies, punch cards, bar tab and booking courts straight away
         - Volunteer shifts, meetings with online voting, expenses with photo
         - Music stand for musicians and a home page with tiles as in the browser
       bild:
@@ -467,6 +471,7 @@ vereinsarten:
         - Squads with coaches and team managers, birth years and moving on to the next season
         - Fixture list from the association via its calendar link, rescheduling comes in by itself
         - Replies with a traffic light, selection and line-up, also in the app
+        - Home matches book the hall or pitch by themselves, rescheduling moves the booking along
         - Results by sport with goals, sets or final score, and season statistics
         - Team and weekend matches on the club website, without names
     - id: schiessnachweis
