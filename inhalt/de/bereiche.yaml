@@ -35,6 +35,7 @@ mitglieder:
         - Familienantrag für alle in einem Haushalt
         - Prüfen und mit einem Klick aufnehmen, das SEPA-Mandat kommt gleich mit
         - Mitglieder kündigen auf Wunsch selbst, mit Frist und Termin nach Ihrer Satzung
+        - Interessenten und Probetraining festhalten, mit Erinnerung und Einladung zum Online-Antrag
       gut: Das Formular steht auch auf der Vereinswebseite.
     - id: ausweis
       titel: Ausweis und Mitgliederbereich
@@ -113,6 +114,7 @@ finanzen:
         - Abruf über FinTS mit PIN und Freigabe der Bank; die PIN wird nicht gespeichert
         - Beiträge und Rechnungen werden erkannt, Geschäftspartner an der IBAN
         - Lastschriftläufe und Sammelüberweisungen direkt bei der Bank einreichen, Überweisungen mit Prüfung des Empfängernamens
+        - Auszahlungen auf Wunsch als Echtzeitüberweisung, wenn die Bank das anbietet
         - Auf Wunsch nach dem Vier-Augen-Prinzip, eine zweite Person reicht ein
         - Ein PayPal-Konto führen Sie wie ein Bankkonto, über den CSV-Export von PayPal
         - Auf Wunsch eine Erinnerung unter „Zu erledigen“, wenn länger nichts abgerufen wurde oder die Bank bald eine neue Freigabe will
@@ -230,7 +232,8 @@ vereinsleben:
       nutzen: Verbindliche Anmeldung zu Festen, Fahrten und Kursen, mit Rechnung, Eintrittskarte und Einlass.
       punkte:
         - Preise für Mitglieder, Gäste und Altersstufen, Frühbucherpreis, Platzgrenze und Warteliste
-        - Mitglieder melden sich und ihre Familie an, Gäste über die Vereinswebseite
+        - Mitglieder melden sich und ihre Familie an, Gäste über die Vereinswebseite und bezahlen gleich online
+        - Kurse über mehrere Termine mit einer Anmeldung und einem Preis, auch für Nichtmitglieder
         - Die Rechnung kommt mit der Bestätigung, Storno nach Ihren Fristen
         - Eintrittskarten mit QR-Code, Namensschilder und eine Einlassliste, die live mitläuft
         - Helfer am Einlass und an der Abendkasse scannen und kassieren über einen eigenen Link
@@ -405,12 +408,13 @@ webseite_app:
         - Dunkle Darstellung, erhöhter Kontrast und große Schrift für gute Lesbarkeit
     - id: ki
       titel: KI-Assistent
-      nutzen: Auf Wunsch hilft ein KI-Assistent bei Texten, Bildern und Gestaltung der Webseite.
+      nutzen: Auf Wunsch hilft ein KI-Assistent bei Texten, Bildern und Gestaltung der Webseite und beantwortet Fragen zu den Vereinszahlen.
       punkte:
         - Verbindung über eine eigene Schnittstelle, nur mit Recht und Anmeldung
         - Änderungen landen als Entwurf, veröffentlicht wird von einem Menschen
         - Entwürfe für Beiträge in sozialen Medien
-      gut: Freiwillig und ohne Zugriff auf Mitgliederdaten.
+        - Auf Wunsch Fragen zu Mitgliederzahlen und Kasse, nur mit Zahlen und Summen
+      gut: Freiwillig und ohne Zugriff auf Namen, Adressen oder einzelne Personen.
     - id: app-mitglieder
       titel: App für Mitglieder
       nutzen: Termine, Ausweis, Pinnwand und mehr in der Tasche, ohne Werbung.
@@ -466,7 +470,8 @@ vereinsarten:
       punkte:
         - Trainingsgruppen mit festem Wochentag über eine Saison, Trainings entstehen von selbst
         - Anwesenheit abhaken oder Mitglieder checken per QR-Code selbst ein
-        - Übungsleiterstunden mit Betrag und Freibetrag je Person
+        - Übungsleiterstunden mit Betrag und Freibetrag je Person, ausgezahlt als Pauschale in einer Sammelüberweisung
+        - Übungsleiter sehen ihre Gruppen in der App und haken die Anwesenheit dort ab
         - Zehner- und Punktekarten, gestempelt beim Einchecken, verkauft per Rechnung oder bar
         - Auswertung, wer wie oft da war, auch als Excel
       bild:
@@ -556,5 +561,7 @@ sicherheit:
         - Auftragsverarbeiter mit Vertrag aus den Geschäftspartnern
         - Datenpannen dokumentieren, mit der 72-Stunden-Frist für die Meldung
         - Einwilligungen etwa für Fotos und Löschfristen, Auskunft und Löschung per Anleitung
+        - Datenschutzkonzept auf Knopfdruck, mit Maßnahmen, Löschplan und Vorprüfung zur Folgenabschätzung, freigegeben vom Vorstand
+        - Verpflichtung auf Vertraulichkeit für alle mit Zugriff auf Mitgliederdaten
       gut: Verantwortlich im Sinne der DSGVO bleibt der Verein.
   verwandt: [mitglieder, finanzen, webseite_app]
