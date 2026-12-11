@@ -31,6 +31,7 @@ mitglieder:
         - Family application for everyone in a household
         - Review and accept with one click; the SEPA mandate comes with it
         - Members can cancel themselves if you allow it, with notice period and date from your rules
+        - Keep track of prospects and trial sessions, with a reminder and an invitation to the online application
       gut: The form is also available on the club website.
     - id: ausweis
       titel: Membership card and member area
@@ -109,6 +110,7 @@ finanzen:
         - Retrieval via FinTS with PIN and the bank's approval; the PIN is never stored
         - Fees and invoices are recognised, business partners by their IBAN
         - Submit direct debit runs and batch transfers straight to the bank, transfers with a check of the payee's name
+        - Payouts as instant transfers if you like, where the bank offers them
         - Four-eyes principle if you like, with a second person submitting
         - Keep a PayPal account like a bank account, using PayPal's CSV export
         - If you like, a reminder under “To do” when nothing has been fetched for a while or the bank will soon want a new approval
@@ -225,7 +227,8 @@ vereinsleben:
       nutzen: Binding registration for parties, trips and courses, with invoice, ticket and entry check.
       punkte:
         - Prices for members, guests and age groups, early-bird price, place limit and waiting list
-        - Members register themselves and their family, guests via the club website
+        - Members register themselves and their family, guests via the club website and pay online right away
+        - Courses over several dates with one registration and one price, also for non-members
         - The invoice comes with the confirmation, cancellations follow your deadlines
         - Tickets with QR code, name badges and an entry list that updates live
         - Helpers at the door and the box office scan and take payments via their own link
@@ -397,12 +400,13 @@ webseite_app:
         - Dark mode, higher contrast and large text for good readability
     - id: ki
       titel: AI assistant
-      nutzen: If you like, an AI assistant helps with texts, images and website design.
+      nutzen: If you like, an AI assistant helps with texts, images and website design and answers questions about your club's figures.
       punkte:
         - Connected through a separate interface, only with permission and sign-in
         - Changes are saved as drafts; a person publishes them
         - Drafts for social media posts
-      gut: Optional and without access to member data.
+        - If you like, questions about membership numbers and finances, with figures and totals only
+      gut: Optional and without access to names, addresses or individual people.
     - id: app-mitglieder
       titel: App for members
       nutzen: Events, membership card, notice board and more in your pocket, without ads.
@@ -458,7 +462,8 @@ vereinsarten:
       punkte:
         - Training groups on a fixed weekday over a season; the sessions are created automatically
         - Tick off attendance or let members check in themselves by QR code
-        - Coaching hours with amount and tax-free allowance per person
+        - Coaching hours with amount and tax-free allowance per person, paid out as an allowance in one batch transfer
+        - Coaches see their groups in the app and tick off attendance there
         - Ten-visit and punch cards, stamped on check-in, sold by invoice or for cash
         - Report on who came how often, also as Excel
       bild:
@@ -548,5 +553,7 @@ sicherheit:
         - Processors with their agreement, taken from business partners
         - Document data breaches with the 72-hour deadline for reporting
         - Consent, for example for photos, retention periods, access and erasure with guides
+        - Data protection concept at the push of a button, with measures, deletion plan and impact assessment pre-check, approved by the board
+        - Confidentiality pledge for everyone with access to member data
       gut: The club remains the controller under the GDPR.
   verwandt: [mitglieder, finanzen, webseite_app]

@@ -13,6 +13,24 @@ monate:
       These new features come with the next HUBIplan release. If you run HUBIplan from the
       current development state, you already have them.
     punkte:
+      - titel: Data protection concept at the push of a button
+        text: Measures, deletion plan, rights and impact assessment pre-check, built from the building blocks in use and approved by the board.
+        ziel: sicherheit#dsgvo
+      - titel: Courses, and guests pay online
+        text: Courses over several dates with one registration, also for non-members. Guests pay for their registration online right away.
+        ziel: vereinsleben#anmeldungen
+      - titel: Coaching allowances and groups in the app
+        text: Allowances for coaches and volunteers in one batch transfer. Coaches see their groups in the app.
+        ziel: vereinsarten#training
+      - titel: Prospects and trial sessions
+        text: People trying out the club go on a list, with a reminder and an invitation to the online application.
+        ziel: mitglieder#antrag
+      - titel: Instant transfers
+        text: Payouts go to the bank as instant transfers if you like.
+        ziel: finanzen#bank
+      - titel: AI questions about club figures
+        text: If you like, the AI assistant answers questions about membership numbers and finances, with figures only and no personal data.
+        ziel: webseite_app#ki
       - titel: Teams and matches
         text: Squads, fixture list from the association, replies, line-up, home matches with venue booking and results, also in the app and on the website.
         ziel: vereinsarten#mannschaften
