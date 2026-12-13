@@ -107,10 +107,14 @@ fi
 # nichts davon, und das Ausrollen bricht ab, statt den Rückschrittschutz still zu übergehen
 # (Sicherheitsprüfung 06.12.2026, H-03: früher fehlte das Leerzeichen nach „sudo … --“).
 # Das kleine Skript kommt über stdin (Windows-ssh.exe reicht verschachtelte Anführungszeichen
-# unzuverlässig weiter).
+# unzuverlässig weiter). Nur eine reguläre Datei, höchstens 100 Zeichen; ein Link oder etwas
+# anderes unter dem Namen bricht ab (Sicherheitsprüfung 13.12.2026, L-15).
 LIVE=$("$SSH" "$HOST" "${ALS:+$ALS }sh -s '$ORDNER'" << 'FASSUNG_LESEN' | tr -d '\r'
 cd "$1" || exit 3
-if [ -e .fassung ]; then printf 'F:%s\n' "$(cat .fassung)"; else echo KEINE; fi
+if [ -L .fassung ]; then exit 4; fi
+if [ -f .fassung ]; then printf 'F:%s\n' "$(head -c 100 .fassung)"
+elif [ -e .fassung ]; then exit 4
+else echo KEINE; fi
 FASSUNG_LESEN
 )
 case "$LIVE" in
