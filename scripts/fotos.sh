@@ -28,8 +28,11 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 HUBIPLAN_REPO="${HUBIPLAN_REPO:-$HOME/hubiplan}"
 WEBSITE_REPO="${WEBSITE_REPO:-$HOME/hubiplan-website}"
 CPUS="--cpuset-cpus=$TESTPLATZ_CPUS"
-PLAYWRIGHT_VERSION="${PLAYWRIGHT_VERSION:-1.55.0}"
-PW_IMAGE="mcr.microsoft.com/playwright:v$PLAYWRIGHT_VERSION-noble"
+# Feste Abbilder per Prüfsumme und Playwright aus scripts/playwright/package-lock.json (mit
+# Prüfsummen, npm ci): nichts kommt ungeprüft dazu (Sicherheitsprüfung 13.12.2026, Niedrig 15).
+# Neue Fassung: package.json/package-lock.json dort und das passende Abbild hier gemeinsam ändern.
+PW_IMAGE="mcr.microsoft.com/playwright:v1.55.0-noble@sha256:b27e719ecbfef153e13fd24e8341736733bf2658b229677eb21ff57ff5d7fb29"
+NODE_IMAGE="node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85"
 PG_IMAGE=$(grep -m1 -oE 'image: postgres:[0-9][^ ]*' "$HUBIPLAN_REPO/docker-compose.server.yml" | cut -d' ' -f2)
 REDIS_IMAGE=$(grep -m1 -oE 'image: redis:[0-9][^ ]*' "$HUBIPLAN_REPO/docker-compose.yml" | cut -d' ' -f2)
 # Nur für diesen Lauf; die Demozugänge verschwinden mit den Containern
@@ -44,7 +47,7 @@ cleanup() {
     for c in pw kapelle site web backend redis db; do docker rm -f "$ID-$c" > /dev/null 2>&1 || true; done
     docker network rm "$ID" > /dev/null 2>&1 || true
     docker image rm "$ID-backend:bild" "$ID-site:bild" > /dev/null 2>&1 || true
-    rm -rf "$WORK" 2> /dev/null || docker run --rm -v "$WORK:/w" node:24-alpine rm -rf /w/hubiplan
+    rm -rf "$WORK" 2> /dev/null || docker run --rm -v "$WORK:/w" "$NODE_IMAGE" rm -rf /w/hubiplan
     rm -rf "$WORK"
 }
 trap cleanup EXIT
@@ -88,7 +91,7 @@ echo "Backend mit Demovereinen bereit"
 docker run -d --name "$ID-web" --network "$ID" --network-alias web "$CPUS" \
     -v "$WORK/hubiplan/frontend:/app" -v hubiplan-npm-cache:/root/.npm -w /app \
     -e BACKEND_URL=http://backend:8000 -e __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=web \
-    node:24-alpine sh -c "npm ci --no-audit --no-fund --loglevel=error > /dev/null && npx vite --host 0.0.0.0 --port 5173" > /dev/null
+    "$NODE_IMAGE" sh -c "npm ci --no-audit --no-fund --loglevel=error > /dev/null && npx vite --host 0.0.0.0 --port 5173" > /dev/null
 docker run -d --name "$ID-site" --network "$ID" --network-alias site "$CPUS" \
     -e DJANGO_SECRET_KEY=nur-fuer-fotos -e HUBIPLAN_API_URL=http://backend:8000 -e HUBIPLAN_PUBLIC_URL=http://backend:8000 \
     -e SITE_HOST_OVERRIDE="www.$DEMO_DOMAIN" -e ALLOWED_HOSTS=site -e CACHE_SECONDS=0 \
@@ -97,7 +100,7 @@ docker run -d --name "$ID-kapelle" --network "$ID" --network-alias kapelle "$CPU
     -e DJANGO_SECRET_KEY=nur-fuer-fotos -e HUBIPLAN_API_URL=http://backend:8000 -e HUBIPLAN_PUBLIC_URL=http://backend:8000 \
     -e SITE_HOST_OVERRIDE="www.$KAPELLE_DOMAIN" -e ALLOWED_HOSTS=kapelle -e CACHE_SECONDS=0 \
     "$ID-site:bild" > /dev/null
-until docker run --rm --network "$ID" node:24-alpine sh -c "wget -q -O /dev/null http://web:5173/ && wget -q -O /dev/null http://site:8000/ && wget -q -O /dev/null http://kapelle:8000/" 2> /dev/null; do
+until docker run --rm --network "$ID" "$NODE_IMAGE" sh -c "wget -q -O /dev/null http://web:5173/ && wget -q -O /dev/null http://site:8000/ && wget -q -O /dev/null http://kapelle:8000/" 2> /dev/null; do
     for c in web site kapelle; do
         docker inspect -f '{{.State.Running}}' "$ID-$c" | grep -q true || { docker logs "$ID-$c" | tail -30; exit 1; }
     done
@@ -106,11 +109,12 @@ done
 echo "Oberfläche und Vereinswebseite bereit"
 
 mkdir -p "$ROOT/statisch/fotos" "$WORK/pw"
-cp "$ROOT/scripts/fotos.mjs" "$ROOT/fotos.json" "$WORK/pw/"
+cp "$ROOT/scripts/fotos.mjs" "$ROOT/fotos.json" "$ROOT/scripts/playwright/package.json" \
+    "$ROOT/scripts/playwright/package-lock.json" "$WORK/pw/"
 docker run --rm --name "$ID-pw" --network "$ID" "$CPUS" --ipc=host \
     -v "$WORK/pw:/pw" -v "$ROOT/statisch/fotos:/out" \
     -e HUBIPLAN_URL=http://web:5173 -e WEBSITE_URL=http://site:8000 -e KAPELLE_URL=http://kapelle:8000 -e DEMO_PASSWORD="$PASSWORD" \
     -e DEMO_DOMAIN="$DEMO_DOMAIN" -e OUT=/out -e FOTOS_JSON=/pw/fotos.json -w /pw \
     --user "$(id -u):$(id -g)" -e HOME=/tmp -e npm_config_cache=/tmp/.npm \
-    "$PW_IMAGE" sh -c "npm i --no-save --no-audit --no-fund --loglevel=error --prefix /pw playwright@$PLAYWRIGHT_VERSION > /dev/null && node fotos.mjs \"\$@\"" sh "$@"
+    "$PW_IMAGE" sh -c "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error --prefix /pw > /dev/null && node fotos.mjs \"\$@\"" sh "$@"
 echo "Fertig: statisch/fotos/ (Bilder ansehen, dann einchecken)"

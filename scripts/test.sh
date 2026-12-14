@@ -48,7 +48,9 @@ if [ ! -x "$VENV/bin/python" ] && [ ! -x "$VENV/Scripts/python.exe" ]; then
     echo "Lege Python-Umgebung an ($VENV) …"
     python3 -m venv "$VENV"
     PY="$VENV/bin/python"; [ -x "$PY" ] || PY="$VENV/Scripts/python.exe"
-    "$PY" -m pip install -q -r "$WORK/quelle/requirements-dev.txt"
+    # Nur genau die Dateien mit den Prüfsummen aus requirements-dev.txt (Sicherheitsprüfung
+    # 13.12.2026, Niedrig 15)
+    "$PY" -m pip install -q --require-hashes -r "$WORK/quelle/requirements-dev.txt"
 fi
 PY="$VENV/bin/python"; [ -x "$PY" ] || PY="$VENV/Scripts/python.exe"
 
