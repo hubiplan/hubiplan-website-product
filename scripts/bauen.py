@@ -27,6 +27,8 @@ from pathlib import Path
 import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markdown.extensions import Extension
+from markdown.inlinepatterns import InlineProcessor
 from markupsafe import Markup
 from PIL import Image
 
@@ -109,9 +111,30 @@ def relativ(von_ordner: str, ziel: str) -> str:
     return rel or "./"
 
 
+class _Zeilenumbruch(InlineProcessor):
+    """Nur ``<br>`` bleibt als HTML stehen (Impressum: Anschrift Zeile für Zeile)."""
+
+    def handleMatch(self, m, data):
+        return self.md.htmlStash.store(m.group(0)), m.start(0), m.end(0)
+
+
+class OhneHtml(Extension):
+    """Kein eigenes HTML in den Texten (Sicherheitsprüfung 13.12.2026, Niedrig 15): HTML-Blöcke
+    und HTML im Satz kommen als Text an (``<`` wird zu ``&lt;``); nur ``<br>`` bleibt."""
+
+    def extendMarkdown(self, md):
+        md.preprocessors.deregister("html_block")
+        md.inlinePatterns.deregister("html")
+        md.inlinePatterns.register(_Zeilenumbruch(r"<br\s*/?>", md), "zeilenumbruch", 90)
+
+
+def _markdown(text: str) -> str:
+    return markdown.markdown(text or "", extensions=["smarty", OhneHtml()])
+
+
 def md(text: str) -> Markup:
     """Kurzer Markdown-Text (Fett, Links, Code) ohne umschließenden Absatz."""
-    html = markdown.markdown(text or "", extensions=["smarty"])
+    html = _markdown(text)
     if html.startswith("<p>") and html.endswith("</p>") and html.count("<p>") == 1:
         html = html[3:-4]
     return Markup(html)
@@ -216,7 +239,7 @@ def api_aufbereiten(w: dict) -> dict:
 
 def md_block(text: str) -> Markup:
     """Längerer Markdown-Text mit Absätzen und Listen."""
-    return Markup(markdown.markdown(text or "", extensions=["smarty"]))
+    return Markup(_markdown(text))
 
 
 _SEITENLINK = re.compile(r"\]\(@([a-z_]+)(#[\w-]+)?\)")

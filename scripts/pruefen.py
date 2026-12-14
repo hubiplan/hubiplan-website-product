@@ -30,7 +30,7 @@ import yaml
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "scripts"))
-from bauen import RICHTLINIE, SPRACHEN, baue, lade_texte  # noqa: E402
+from bauen import RICHTLINIE, SPRACHEN, baue, lade_texte, md_block  # noqa: E402
 
 # Kleingeschrieben; Treffer in Texten, Vorlagen, Stilen und gebauten Seiten sind Fehler.
 # Namen echter Server und Vereine stehen nicht im Repo, sondern lokal, eine Zeile je Wort
@@ -137,6 +137,14 @@ def pruefe_texte(fehler: list[str]) -> None:
             fehler.append(f"inhalt/{sprache}: fehlt {k}")
         for k in sorted(andere - basis):
             fehler.append(f"inhalt/{sprache}: zu viel {k} (nicht in {SPRACHEN[0]})")
+
+
+def pruefe_markdown(fehler: list[str]) -> None:
+    """Eigenes HTML in den Texten kommt als Text an, nur <br> bleibt (Sicherheitsprüfung 13.12.2026)."""
+    probe = "<div onclick=x>A</div>\n\nB <img src=x onerror=y> C<br>D"
+    erwartet = "<p>&lt;div onclick=x&gt;A&lt;/div&gt;</p>\n<p>B &lt;img src=x onerror=y&gt; C<br>D</p>"
+    if str(md_block(probe)) != erwartet:
+        fehler.append("scripts/bauen.py: Markdown lässt eigenes HTML durch")
 
 
 def pruefe_loslegen(fehler: list[str]) -> None:
@@ -248,6 +256,7 @@ def main() -> int:
         baue(ordner)
     fehler: list[str] = []
     pruefe_texte(fehler)
+    pruefe_markdown(fehler)
     pruefe_loslegen(fehler)
     pruefe_bereiche(fehler)
     for teil in ("inhalt", "vorlagen", "statisch"):

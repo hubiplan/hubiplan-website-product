@@ -62,10 +62,27 @@ Voraussetzung: Python 3.11 oder neuer.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.txt
 python scripts/bauen.py              # Ergebnis in _site/
 python -m http.server -d _site 8000  # dann http://localhost:8000 öffnen
 ```
+
+### Abhängigkeiten
+
+`requirements.txt` und `requirements-dev.txt` nennen jede Fassung fest und mit Prüfsummen;
+installiert wird nur mit `--require-hashes`. Eine neue Fassung kommt nach `requirements.in` bzw.
+`requirements-dev.in`; danach beide Dateien in einer Wegwerf-Umgebung neu erzeugen:
+
+```bash
+pip install pip-tools
+pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url \
+    --output-file requirements.txt requirements.in
+pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url \
+    --output-file requirements-dev.txt requirements-dev.in
+```
+
+Playwright für die Bildschirmfotos steht fest in `scripts/playwright/package-lock.json` (mit
+Prüfsummen, `npm ci`); das Abbild in `scripts/fotos.sh` muss dieselbe Fassung haben.
 
 ## Prüfen
 

@@ -1,0 +1,8 @@
+{
+  "name": "hubiplan-website-product-fotos",
+  "private": true,
+  "description": "Playwright für scripts/fotos.sh (feste Fassung mit Prüfsummen in package-lock.json)",
+  "dependencies": {
+    "playwright": "1.55.0"
+  }
+}
