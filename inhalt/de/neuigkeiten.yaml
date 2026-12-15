@@ -14,6 +14,27 @@ monate:
       Diese Neuerungen kommen mit der nächsten Fassung von HUBIplan. Wer HUBIplan aus dem
       aktuellen Entwicklungsstand betreibt, hat sie schon.
     punkte:
+      - titel: Verfügbarkeitsabfrage und Spieler des Spiels
+        text: Trainer fragen mögliche Spieltermine bei der Mannschaft ab, nach dem Spiel wird der „Spieler des Spiels“ gewählt, auch in den Apps.
+        ziel: vereinsarten#mannschaften
+      - titel: Kosten aufteilen
+        text: Kosten wie den Bus einer Fahrt auf die Mitfahrer aufteilen, jeder bekommt seine Rechnung.
+        ziel: finanzen#rechnungen
+      - titel: Lesebestätigung für Rundschreiben
+        text: Das Versandprotokoll zeigt, wer ein Rundschreiben in App oder Mitgliederbereich gelesen hat.
+        ziel: kommunikation#rundschreiben
+      - titel: Firmenlastschrift direkt bei der Bank
+        text: Firmenlastschriften gehen wie Basislastschriften ohne Datei-Upload direkt an die Bank.
+        ziel: finanzen#bank
+      - titel: Schießbuch mit zweiter Bestätigung
+        text: Die eigene Teilnahme im Schießbuch bestätigt eine zweite Person.
+        ziel: vereinsarten#schiessnachweis
+      - titel: Öffentliche Vereinssuche
+        text: Vereine tragen sich auf Wunsch in eine Vereinssuche ein, damit Interessierte sie finden.
+        ziel: webseite_app#webseite
+      - titel: Schneller und quantensicherer
+        text: HUBIplan und die Vereinswebseite laden spürbar schneller. Geräteschlüssel der Apps nutzen zusätzlich ein Post-Quanten-Verfahren.
+        ziel: sicherheit#daten
       - titel: Datenschutzkonzept auf Knopfdruck
         text: Maßnahmen, Löschplan, Rechte und Vorprüfung zur Folgenabschätzung, aus den eingeschalteten Bausteinen und freigegeben vom Vorstand.
         ziel: sicherheit#dsgvo

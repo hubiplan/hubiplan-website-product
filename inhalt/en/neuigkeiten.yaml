@@ -13,6 +13,27 @@ monate:
       These new features come with the next HUBIplan release. If you run HUBIplan from the
       current development state, you already have them.
     punkte:
+      - titel: Availability polls and player of the match
+        text: Coaches ask the team about possible match dates, and after the game players vote for the “player of the match”, also in the apps.
+        ziel: vereinsarten#mannschaften
+      - titel: Split costs
+        text: Split costs such as the coach for a trip among those taking part, each gets their own invoice.
+        ziel: finanzen#rechnungen
+      - titel: Read receipts for newsletters
+        text: The delivery log shows who has read a newsletter in the app or member area.
+        ziel: kommunikation#rundschreiben
+      - titel: Business direct debits straight to the bank
+        text: Business direct debits go straight to the bank like core direct debits, with no file upload.
+        ziel: finanzen#bank
+      - titel: Shooting log with a second confirmation
+        text: A second person confirms your own participation in the shooting log.
+        ziel: vereinsarten#schiessnachweis
+      - titel: Public club directory
+        text: If they like, clubs list themselves in a club directory so interested people can find them.
+        ziel: webseite_app#webseite
+      - titel: Faster and quantum-safe
+        text: HUBIplan and the club website load noticeably faster. App device keys additionally use a post-quantum method.
+        ziel: sicherheit#daten
       - titel: Data protection concept at the push of a button
         text: Measures, deletion plan, rights and impact assessment pre-check, built from the building blocks in use and approved by the board.
         ziel: sicherheit#dsgvo
