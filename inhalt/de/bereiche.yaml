@@ -113,7 +113,7 @@ finanzen:
       punkte:
         - Abruf über FinTS mit PIN und Freigabe der Bank; die PIN wird nicht gespeichert
         - Beiträge und Rechnungen werden erkannt, Geschäftspartner an der IBAN
-        - Lastschriftläufe und Sammelüberweisungen direkt bei der Bank einreichen, Überweisungen mit Prüfung des Empfängernamens
+        - Lastschriftläufe, auch Firmenlastschriften, und Sammelüberweisungen direkt bei der Bank einreichen, Überweisungen mit Prüfung des Empfängernamens
         - Auszahlungen auf Wunsch als Echtzeitüberweisung, wenn die Bank das anbietet
         - Auf Wunsch nach dem Vier-Augen-Prinzip, eine zweite Person reicht ein
         - Ein PayPal-Konto führen Sie wie ein Bankkonto, über den CSV-Export von PayPal
@@ -128,6 +128,7 @@ finanzen:
         - Mitglieder melden Auslagen und Fahrtkosten mit Foto, auch in der App
         - Freigabe durch die Kasse, eine zweite Person sieht mit drauf, Erstattung als Sammelüberweisung
         - Aus Foto oder PDF schlägt HUBIplan Betrag, Datum und Lieferant vor
+        - Kosten wie den Bus einer Fahrt auf die Mitfahrer aufteilen, jeder bekommt seine Rechnung
       gut: Die Belegerkennung läuft auf dem eigenen Server, ohne fremde Dienste.
     - id: online
       titel: Online bezahlen und spenden
@@ -324,6 +325,7 @@ kommunikation:
         - Mailverteiler, über die eine Mail an eine Vereinsadresse zum Rundschreiben wird
         - Rundschreiben zu einem Termin an die Eingeladenen, mit den Anhängen des Termins
         - Briefbogen nach eigenem Styleguide mit Logo und Schriften
+        - Das Versandprotokoll zeigt, wer das Rundschreiben in App oder Mitgliederbereich gelesen hat
     - id: pinnwand
       titel: Pinnwand
       nutzen: Kurze Neuigkeiten für alle, etwa „Der Bus fährt 10 Minuten später“.
@@ -391,6 +393,7 @@ webseite_app:
         - Startseite und Textseiten als Baukasten aus Abschnitten wie Banner, Kacheln, Countdown oder Anfahrt
         - Suche über alles, was die Webseite zeigt
         - Spendenknopf für Online-Spenden, wenn der Verein Online-Bezahlung eingerichtet hat
+        - Auf Wunsch Eintrag in die öffentliche Vereinssuche, damit Interessierte den Verein finden
       bild:
         name: szene-kapelle
         alt: >-
@@ -484,6 +487,8 @@ vereinsarten:
         - Kader mit Trainern und Betreuern, Jahrgänge und Wechsel in die nächste Saison
         - Spielplan vom Verband über den Kalenderlink, Verlegungen kommen von selbst
         - Zu- und Absagen mit Ampel, Nominierung und Aufstellung, auch in der App
+        - Mögliche Spieltermine bei der Mannschaft abfragen und aus dem besten Termin das Spiel machen
+        - Nach jedem Spiel den „Spieler des Spiels“ wählen lassen, die Statistik zählt mit
         - Heimspiele buchen Halle oder Platz von selbst, Verlegungen ziehen die Buchung mit
         - Ergebnisse je Sportart mit Toren, Sätzen oder Endstand und Saisonstatistik
         - Mannschaft und Spiele am Wochenende auf der Vereinswebseite, ohne Namen
@@ -495,6 +500,7 @@ vereinsarten:
         - Stand nach § 14 Waffengesetz auf einen Blick, mit Warnung vor Lücken
         - Bestätigung der Schießtermine als PDF für den Verband
         - Mitglieder melden Termine in anderen Vereinen selbst
+        - Die eigene Teilnahme bestätigt eine zweite Person, selbst bestätigte Termine sind gekennzeichnet
     - id: wettbewerbe
       titel: Wettbewerbe
       nutzen: Wettkämpfe erfassen, Ranglisten zeigen und Urkunden drucken.
@@ -537,6 +543,7 @@ sicherheit:
         - Die Daten jedes Vereins zusätzlich voneinander getrennt
         - Tägliche verschlüsselte Sicherung
         - Gekoppelte Installationen tauschen Daten Ende-zu-Ende verschlüsselt, zusätzlich mit einem Post-Quanten-Verfahren
+        - Geräteschlüssel der Apps und Unterschriften im Verbund ebenfalls zusätzlich mit einem Post-Quanten-Verfahren
         - Jederzeit vollständiger Export, kein Anbieter hält die Daten fest
     - id: rechte
       titel: Rollen und Rechte

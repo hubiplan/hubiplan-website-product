@@ -109,7 +109,7 @@ finanzen:
       punkte:
         - Retrieval via FinTS with PIN and the bank's approval; the PIN is never stored
         - Fees and invoices are recognised, business partners by their IBAN
-        - Submit direct debit runs and batch transfers straight to the bank, transfers with a check of the payee's name
+        - Submit direct debit runs, business direct debits included, and batch transfers straight to the bank, transfers with a check of the payee's name
         - Payouts as instant transfers if you like, where the bank offers them
         - Four-eyes principle if you like, with a second person submitting
         - Keep a PayPal account like a bank account, using PayPal's CSV export
@@ -124,6 +124,7 @@ finanzen:
         - Members report expenses and mileage with a photo, also in the app
         - Approval by the treasurer, a second person checks too, refunds as a batch transfer
         - From a photo or PDF, HUBIplan suggests amount, date and supplier
+        - Split costs such as the coach for a trip among those taking part, each gets their own invoice
       gut: Receipt recognition runs on your own server, without outside services.
     - id: online
       titel: Pay and donate online
@@ -318,6 +319,7 @@ kommunikation:
         - Mailing lists that turn a mail to a club address into a newsletter
         - A newsletter about an event to those invited, with the event's attachments
         - Letterhead to your own style guide with logo and fonts
+        - The delivery log shows who has read the newsletter in the app or member area
     - id: pinnwand
       titel: Notice board
       nutzen: Short news for everyone, such as "The bus leaves 10 minutes later".
@@ -385,6 +387,7 @@ webseite_app:
         - Home page and text pages built from sections such as banners, tiles, countdown or directions
         - Search across everything the website shows
         - A donate button for online donations once the club has set up online payment
+        - If you like, a listing in the public club directory so interested people can find the club
       bild:
         name: szene-kapelle
         alt: Home page of the website of a made-up demo band with welcome text and upcoming events
@@ -476,6 +479,8 @@ vereinsarten:
         - Squads with coaches and team managers, birth years and moving on to the next season
         - Fixture list from the association via its calendar link, rescheduling comes in by itself
         - Replies with a traffic light, selection and line-up, also in the app
+        - Ask the team about possible match dates and turn the best one into the match
+        - Let players vote for the “player of the match” after every game, counted in the statistics
         - Home matches book the hall or pitch by themselves, rescheduling moves the booking along
         - Results by sport with goals, sets or final score, and season statistics
         - Team and weekend matches on the club website, without names
@@ -487,6 +492,7 @@ vereinsarten:
         - Status under section 14 of the German Weapons Act at a glance, with a warning about gaps
         - Confirmation of shooting dates as PDF for the association
         - Members report sessions at other clubs themselves
+        - A second person confirms your own participation, self-confirmed dates are marked
     - id: wettbewerbe
       titel: Competitions
       nutzen: Record competitions, show rankings and print certificates.
@@ -529,6 +535,7 @@ sicherheit:
         - Each club's data additionally kept apart
         - Daily encrypted backup
         - Linked installations exchange data end-to-end encrypted, additionally with a post-quantum method
+        - App device keys and signatures between installations also additionally use a post-quantum method
         - Full export at any time; no provider holds on to the data
     - id: rechte
       titel: Roles and permissions
