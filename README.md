@@ -211,3 +211,10 @@ Zweck. Den vollständigen Lizenztext (englisch, maßgeblich) enthält die Datei
 
 Die Schrift Outfit steht unter der SIL Open Font License 1.1
 ([statisch/schrift/OFL.txt](statisch/schrift/OFL.txt)).
+
+### Haftung
+
+Die Produktwebseite und die Software HUBIplan werden unentgeltlich und nicht kommerziell
+bereitgestellt. Wer HUBIplan oder diese Seite betreibt, ist dafür selbst verantwortlich. Der
+Herausgeber haftet nur, soweit das Gesetz es zwingend vorschreibt, etwa bei Vorsatz und grober
+Fahrlässigkeit. Das ist keine Rechtsberatung.
