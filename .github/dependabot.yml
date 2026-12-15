@@ -1,0 +1,10 @@
+# Nur Sicherheitsupdates (Sicherheitsprüfung 15.12.2026, N-1): Dependabot schlägt einen Pull
+# Request vor, sobald für ein festgeschriebenes Paket eine Lücke bekannt wird. Gewöhnliche neue
+# Fassungen kommen weiter von Hand (open-pull-requests-limit: 0).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
