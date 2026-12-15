@@ -183,7 +183,8 @@ start:
   wer:
     ueberschrift: Wer steckt dahinter
     text: >-
-      HUBIplan wird von Ralf Philipsen (Philipsen EDV) entwickelt und herausgegeben. Entstanden
+      HUBIplan wird von Ralf Philipsen (Philipsen EDV) unentgeltlich und nicht kommerziell
+      entwickelt und herausgegeben. Entstanden
       ist es für einen Schützenverein mit vielen Zügen und seinen Dachverband und ist dort im
       Alltag im Einsatz. Alle Funktionen sind allgemein gehalten, damit Vereine jeder Art sie
       nutzen können.
@@ -291,7 +292,7 @@ bereich_seite:
   neu: neu
 
 fuss:
-  nutzungsbedingungen: Nutzungsbedingungen der App
+  nutzungsbedingungen: Nutzungsbedingungen der Apps
   widmung: >-
     HUBIplan ist dem Hubertus-Schützenverein Neuss-Grimlinghausen von 1920 gewidmet. Seine
     Abläufe waren der Anstoß und lieferten die Anwendungsfälle.
@@ -549,26 +550,26 @@ fehlerseite:
   zurueck: Zur Startseite
 
 nutzungsbedingungen:
-  titel: Nutzungsbedingungen der HUBIplan-App
-  beschreibung: Anbieter, Nutzung, freie Lizenz und Zuständigkeiten bei der HUBIplan-App für Android
+  titel: Nutzungsbedingungen der HUBIplan-Apps
+  beschreibung: Anbieter, Nutzung, freie Lizenz und Zuständigkeiten bei den HUBIplan-Apps für Android und iOS
   inhalt: |
-    **Stand: 4. November 2026**
+    **Stand: 15. Dezember 2026**
 
-    Diese Nutzungsbedingungen beschreiben das Angebot der Android-App „HUBIplan“ durch
-    Philipsen EDV-Dienstleistungen und die Aufgaben des Betreibers Ihrer Vereinsinstanz.
+    Diese Nutzungsbedingungen beschreiben das Angebot der Apps „HUBIplan“ für Android und iOS
+    durch Philipsen EDV-Dienstleistungen und die Aufgaben des Betreibers Ihrer Vereinsinstanz.
     Die Rechte aus der freien Softwarelizenz bleiben unberührt.
 
     ## 1. Anbieter und Kontakt
 
-    Herausgeber der App ist Ralf Philipsen, Philipsen EDV-Dienstleistungen,
+    Herausgeber der Apps ist Ralf Philipsen, Philipsen EDV-Dienstleistungen,
     Norfer Straße 48, 41468 Neuss, Deutschland.
     E-Mail: [kontakt@philipsen-edv.de](mailto:kontakt@philipsen-edv.de),
     Telefon: 02131 319217. Weitere Angaben stehen im [Impressum](../impressum/).
 
     ## 2. Angebot und Voraussetzungen
 
-    Die App wird kostenlos bereitgestellt. Sie verbindet Ihr Android-Gerät mit einer
-    HUBIplan-Instanz, die Ihr Verein oder ein von ihm beauftragter Betreiber betreibt.
+    Die Apps werden kostenlos und nicht kommerziell bereitgestellt. Sie verbinden Ihr Smartphone
+    oder Tablet mit einer HUBIplan-Instanz, die Ihr Verein oder ein von ihm beauftragter Betreiber betreibt.
     Für den Zugriff auf Vereinsdaten benötigen Sie einen dort eingerichteten Zugang.
     Welche Funktionen Sie nutzen können, hängt von Ihren Berechtigungen, den freigeschalteten
     Modulen und der eingesetzten Serverversion ab.
@@ -580,11 +581,12 @@ nutzungsbedingungen:
 
     ## 3. Freie Software und Nutzungsrechte
 
-    Die App steht unter der **GNU Affero General Public License, Version 3 oder später
+    Die Apps stehen unter der **GNU Affero General Public License, Version 3 oder später
     (AGPL-3.0-or-later)**. Die Lizenz regelt Ihre Rechte, die Software zu verwenden,
     zu untersuchen, zu verändern und weiterzugeben, sowie die dabei geltenden Bedingungen.
-    Sie finden den [Lizenztext](https://github.com/hubiplan/hubiplan-android/blob/main/LICENSE)
-    und den [Quellcode](https://github.com/hubiplan/hubiplan-android) öffentlich bei GitHub.
+    Sie finden Lizenztext und Quellcode öffentlich bei GitHub:
+    [Android](https://github.com/hubiplan/hubiplan-android) und
+    [iOS](https://github.com/hubiplan/hubiplan-ios) (jeweils Datei LICENSE).
     Hinweise zu enthaltenen Komponenten stehen auch unter „Lizenzen“ in der App.
 
     Diese Seite schränkt die Rechte aus der freien Lizenz nicht ein und fügt ihr keine
@@ -612,8 +614,9 @@ nutzungsbedingungen:
     und der Vereinsinstanz ab. Installieren Sie verfügbare Sicherheitsaktualisierungen und
     stimmen Sie Probleme mit der Serverkompatibilität mit Ihrem Betreiber ab.
 
-    Hinweise auf Fehler und Verbesserungsvorschläge können Sie über
-    [GitHub](https://github.com/hubiplan/hubiplan-android/issues) melden.
+    Hinweise auf Fehler und Verbesserungsvorschläge können Sie bei GitHub melden
+    ([Android](https://github.com/hubiplan/hubiplan-android/issues),
+    [iOS](https://github.com/hubiplan/hubiplan-ios/issues)).
     Veröffentlichen Sie dort keine Zugangsdaten oder personenbezogenen Vereinsdaten.
     Für vertrauliche Anliegen nutzen Sie die oben genannte Kontaktadresse; für Sicherheitslücken
     beachten Sie die [Sicherheitshinweise](https://github.com/hubiplan/hubiplan-android/blob/main/SECURITY.md).
@@ -630,10 +633,21 @@ nutzungsbedingungen:
     Ihren Zugang oder Ihre Daten auf dem Vereinsserver. Die einzelnen Schritte erläutert
     [Konto und Daten löschen](../datenschutz/app-loeschen/).
 
-    ## 7. Gesetzliche Rechte und Fassungen
+    ## 7. Haftung
+
+    Die Apps werden unentgeltlich überlassen. Der Herausgeber haftet deshalb nur für Vorsatz und
+    grobe Fahrlässigkeit, für Mängel nur, wenn er sie arglistig verschwiegen hat. Unberührt
+    bleiben die Haftung für Schäden aus der Verletzung des Lebens, des Körpers oder der
+    Gesundheit, die Haftung nach dem Produkthaftungsgesetz und jede andere zwingende gesetzliche
+    Haftung.
+
+    Der Herausgeber betreibt keine Vereinsinstanz und hat keinen Zugriff auf deren Daten. Für die
+    Instanz, ihre Erreichbarkeit, ihre Daten und die dort erzeugten Ergebnisse sind ihr Betreiber
+    und Ihr Verein verantwortlich.
+
+    ## 8. Gesetzliche Rechte und Fassungen
 
     Zwingende gesetzliche Rechte, insbesondere anwendbare Verbraucherrechte, bleiben unberührt.
-    Diese Seite enthält keinen zusätzlichen pauschalen Ausschluss von Haftung oder Gewährleistung.
 
     Das Datum oben kennzeichnet diese Fassung. Die Veröffentlichung einer neuen Fassung auf
     dieser Webseite ändert bestehende Vereinbarungen nicht automatisch und schränkt bereits

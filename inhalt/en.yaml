@@ -176,7 +176,8 @@ start:
   wer:
     ueberschrift: Who is behind it
     text: >-
-      HUBIplan is developed and published by Ralf Philipsen (Philipsen EDV). It was built for a
+      HUBIplan is developed and published free of charge and non-commercially by Ralf Philipsen
+      (Philipsen EDV). It was built for a
       shooting club with many sections and its umbrella association, where it is in everyday
       use. All features are kept general so that clubs of any kind can use them.
     fassung_titel: "Current release:"
@@ -539,26 +540,26 @@ fehlerseite:
   zurueck: To the home page
 
 nutzungsbedingungen:
-  titel: Terms of use for the HUBIplan app
-  beschreibung: Publisher, use, free software licence and responsibilities for the HUBIplan Android app
+  titel: Terms of use for the HUBIplan apps
+  beschreibung: Publisher, use, free software licence and responsibilities for the HUBIplan apps for Android and iOS
   inhalt: |
-    **Last updated: 4 November 2026**
+    **Last updated: 15 December 2026**
 
-    These terms describe the Android app “HUBIplan” provided by Philipsen EDV-Dienstleistungen
-    and the responsibilities of the operator of your club's instance.
+    These terms describe the “HUBIplan” apps for Android and iOS provided by
+    Philipsen EDV-Dienstleistungen and the responsibilities of the operator of your club's instance.
     Your rights under the free software licence remain unaffected.
 
     ## 1. Publisher and contact
 
-    The app is published by Ralf Philipsen, Philipsen EDV-Dienstleistungen,
+    The apps are published by Ralf Philipsen, Philipsen EDV-Dienstleistungen,
     Norfer Straße 48, 41468 Neuss, Germany.
     Email: [kontakt@philipsen-edv.de](mailto:kontakt@philipsen-edv.de),
     telephone: +49 2131 319217. Further details are in the [legal notice](../impressum/).
 
     ## 2. Service and requirements
 
-    The app is provided free of charge. It connects your Android device to a HUBIplan instance
-    operated by your club or a provider acting on its behalf.
+    The apps are provided free of charge and non-commercially. They connect your smartphone or
+    tablet to a HUBIplan instance operated by your club or a provider acting on its behalf.
     Access to club data requires an account set up on that instance.
     The functions available to you depend on your permissions, the enabled modules and the
     server version in use.
@@ -570,11 +571,12 @@ nutzungsbedingungen:
 
     ## 3. Free software and licence rights
 
-    The app is licensed under the **GNU Affero General Public License, version 3 or later
+    The apps are licensed under the **GNU Affero General Public License, version 3 or later
     (AGPL-3.0-or-later)**. The licence governs your rights to use, study, modify and redistribute
     the software and the conditions that apply when doing so.
-    The [licence text](https://github.com/hubiplan/hubiplan-android/blob/main/LICENSE)
-    and [source code](https://github.com/hubiplan/hubiplan-android) are publicly available on GitHub.
+    Licence text and source code are publicly available on GitHub:
+    [Android](https://github.com/hubiplan/hubiplan-android) and
+    [iOS](https://github.com/hubiplan/hubiplan-ios) (file LICENSE in each).
     Notices for included components are also available under “Licences” in the app.
 
     This page does not limit your rights under the free software licence or impose additional
@@ -599,8 +601,9 @@ nutzungsbedingungen:
     Access to club functions also depends on your device, internet connection and club instance.
     Install available security updates and discuss server compatibility issues with your operator.
 
-    You can report bugs and suggest improvements on
-    [GitHub](https://github.com/hubiplan/hubiplan-android/issues).
+    You can report bugs and suggest improvements on GitHub
+    ([Android](https://github.com/hubiplan/hubiplan-android/issues),
+    [iOS](https://github.com/hubiplan/hubiplan-ios/issues)).
     Do not publish credentials or personal club data there.
     For confidential matters, use the contact address above; for security vulnerabilities,
     follow the [security policy](https://github.com/hubiplan/hubiplan-android/blob/main/SECURITY.md).
@@ -617,10 +620,20 @@ nutzungsbedingungen:
     club's server. The individual steps are explained under
     [Delete account and data](../datenschutz/app-loeschen/).
 
-    ## 7. Statutory rights and versions
+    ## 7. Liability
+
+    The apps are provided free of charge. The publisher is therefore liable only for intent and
+    gross negligence, and for defects only if they were fraudulently concealed. Liability for
+    injury to life, body or health, liability under the Product Liability Act and any other
+    mandatory statutory liability remain unaffected.
+
+    The publisher does not operate any club instance and has no access to its data. The
+    instance's operator and your club are responsible for the instance, its availability, its
+    data and the results produced there.
+
+    ## 8. Statutory rights and versions
 
     Mandatory statutory rights, including applicable consumer rights, remain unaffected.
-    This page does not add a blanket exclusion of liability or warranty.
 
     The date above identifies this version. Publishing a new version on this website does not
     automatically change existing agreements or restrict rights already granted under the
