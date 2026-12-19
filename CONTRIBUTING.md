@@ -37,6 +37,8 @@ Hinweise zum Stil:
   `ueberweisung`), **technische Begriffe englisch** (`view`, `serializer`, `cache`, `retry`).
   Das gilt für neue Namen; bestehende werden nicht eigens umbenannt, nur wenn ohnehin an der
   Stelle gearbeitet wird.
+- Fremde Dateien (Schriften, Bilder, übernommener Code) mit Rechteinhaber und Lizenz in
+  `REUSE.toml` eintragen; `reuse lint` prüft das (REUSE 3.3, Lizenztexte in `LICENSES/`).
 - Neue Texte immer auf Deutsch und Englisch (`inhalt/de.yaml`, `inhalt/en.yaml`).
 - Nur statische Dateien: kein Docker, keine Programme auf dem Server, keine Cookies, kein
   Tracking, nichts von fremden Servern.
