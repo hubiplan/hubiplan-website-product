@@ -33,6 +33,10 @@ willkommen. Contributions in English are welcome as well.
 Hinweise zum Stil:
 
 - Oberfläche, Dokumentation und Commit-Nachrichten sind **deutsch**, in einfacher Sprache.
+- Namen im Code: **Fachbegriffe deutsch**, wie Vereine sie sagen (`auskunft`, `beitragslauf`,
+  `ueberweisung`), **technische Begriffe englisch** (`view`, `serializer`, `cache`, `retry`).
+  Das gilt für neue Namen; bestehende werden nicht eigens umbenannt, nur wenn ohnehin an der
+  Stelle gearbeitet wird.
 - Neue Texte immer auf Deutsch und Englisch (`inhalt/de.yaml`, `inhalt/en.yaml`).
 - Nur statische Dateien: kein Docker, keine Programme auf dem Server, keine Cookies, kein
   Tracking, nichts von fremden Servern.
