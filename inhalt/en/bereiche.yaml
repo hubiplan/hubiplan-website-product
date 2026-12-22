@@ -542,6 +542,7 @@ sicherheit:
       nutzen: Decide per club and department who may see and change what.
       punkte:
         - Roles with freely chosen permissions, tied to offices
+        - Separate access for staff without a membership, such as office, accounting, coaches or caretaker; it ends with the employment
         - 'With "View as role" you see in advance what someone will see'
         - Every change is in the change log and can be traced
         - If two people edit the same thing at the same time, HUBIplan warns instead of silently overwriting a change
