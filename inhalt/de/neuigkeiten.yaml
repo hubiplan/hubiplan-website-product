@@ -14,6 +14,9 @@ monate:
       Diese Neuerungen kommen mit der nächsten Fassung von HUBIplan. Wer HUBIplan aus dem
       aktuellen Entwicklungsstand betreibt, hat sie schon.
     punkte:
+      - titel: Zugang für Mitarbeitende
+        text: Angestellte, Honorarkräfte und beauftragte Büros bekommen ein eigenes Konto, ohne Mitglied zu sein, und sehen nur, was ihre Aufgabe braucht. Auf der Webseite steht die Geschäftsstelle mit Öffnungszeiten.
+        ziel: sicherheit#rechte
       - titel: Verfügbarkeitsabfrage und Spieler des Spiels
         text: Trainer fragen mögliche Spieltermine bei der Mannschaft ab, nach dem Spiel wird der „Spieler des Spiels“ gewählt, auch in den Apps.
         ziel: vereinsarten#mannschaften

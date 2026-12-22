@@ -13,6 +13,9 @@ monate:
       These new features come with the next HUBIplan release. If you run HUBIplan from the
       current development state, you already have them.
     punkte:
+      - titel: Access for staff
+        text: Employees, freelancers and contracted offices get their own account without being members and see only what their job needs. The website shows the office with its opening hours.
+        ziel: sicherheit#rechte
       - titel: Availability polls and player of the match
         text: Coaches ask the team about possible match dates, and after the game players vote for the “player of the match”, also in the apps.
         ziel: vereinsarten#mannschaften

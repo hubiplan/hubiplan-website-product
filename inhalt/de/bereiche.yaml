@@ -550,6 +550,7 @@ sicherheit:
       nutzen: Wer was sehen und ändern darf, legen Sie je Verein und Abteilung fest.
       punkte:
         - Rollen mit frei wählbaren Rechten, an Ämter gebunden
+        - Eigener Zugang für Mitarbeitende ohne Mitgliedschaft, etwa Geschäftsstelle, Buchhaltung, Trainer oder Hauswart; er endet mit der Beschäftigung
         - Mit „Ansicht als Rolle“ prüfen Sie vorab, was jemand sieht
         - Jede Änderung steht im Änderungsprotokoll und lässt sich zurückverfolgen
         - Bearbeiten zwei Personen dasselbe zur gleichen Zeit, warnt HUBIplan, statt eine Änderung still zu überschreiben
